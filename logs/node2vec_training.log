@@ -1,0 +1,76 @@
+2026-12-16 11:26:25,764 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-16 11:26:25,766 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-16 11:26:45,156 INFO Word2Vec lifecycle event {'params': 'Word2Vec<vocab=0, vector_size=32, alpha=0.025>', 'datetime': '2026-12-16T11:26:45.132147', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'created'}
+2026-12-16 11:26:45,157 INFO collecting all words and their counts
+2026-12-16 11:26:45,157 INFO PROGRESS: at sentence #0, processed 0 words, keeping 0 word types
+2026-12-16 11:26:45,217 INFO PROGRESS: at sentence #10000, processed 400000 words, keeping 6301 word types
+2026-12-16 11:26:45,282 INFO PROGRESS: at sentence #20000, processed 800000 words, keeping 6301 word types
+2026-12-16 11:26:45,342 INFO PROGRESS: at sentence #30000, processed 1200000 words, keeping 6301 word types
+2026-12-16 11:26:45,408 INFO PROGRESS: at sentence #40000, processed 1600000 words, keeping 6301 word types
+2026-12-16 11:26:45,482 INFO PROGRESS: at sentence #50000, processed 2000000 words, keeping 6301 word types
+2026-12-16 11:26:45,571 INFO PROGRESS: at sentence #60000, processed 2400000 words, keeping 6301 word types
+2026-12-16 11:26:45,592 INFO collected 6301 word types from a corpus of 2520400 raw words and 63010 sentences
+2026-12-16 11:26:45,593 INFO Creating a fresh vocabulary
+2026-12-16 11:26:45,618 INFO Word2Vec lifecycle event {'msg': 'effective_min_count=1 retains 6301 unique words (100.00% of original 6301, drops 0)', 'datetime': '2026-12-16T11:26:45.618592', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'prepare_vocab'}
+2026-12-16 11:26:45,618 INFO Word2Vec lifecycle event {'msg': 'effective_min_count=1 leaves 2520400 word corpus (100.00% of original 2520400, drops 0)', 'datetime': '2026-12-16T11:26:45.618592', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'prepare_vocab'}
+2026-12-16 11:26:45,650 INFO deleting the raw counts dictionary of 6301 items
+2026-12-16 11:26:45,651 INFO sample=0.001 downsamples 0 most-common words
+2026-12-16 11:26:45,651 INFO Word2Vec lifecycle event {'msg': 'downsampling leaves estimated 2520400 word corpus (100.0%% of prior 2520400)', 'datetime': '2026-12-16T11:26:45.651032', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'prepare_vocab'}
+2026-12-16 11:26:45,702 INFO estimated required memory for 6301 words and 32 dimensions: 4763556 bytes
+2026-12-16 11:26:45,702 INFO resetting layer weights
+2026-12-16 11:26:45,704 INFO Word2Vec lifecycle event {'update': False, 'trim_rule': 'None', 'datetime': '2026-12-16T11:26:45.704040', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'build_vocab'}
+2026-12-16 11:26:45,705 INFO Word2Vec lifecycle event {'msg': 'training model with 1 workers on 6301 vocabulary and 32 features, using sg=1 hs=0 sample=0.001 negative=5 window=5 shrink_windows=True', 'datetime': '2026-12-16T11:26:45.705039', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'train'}
+2026-12-16 11:26:46,740 INFO EPOCH 0 - PROGRESS: at 9.13% examples, 222679 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:47,786 INFO EPOCH 0 - PROGRESS: at 17.85% examples, 216428 words/s, in_qsize 2, out_qsize 0
+2026-12-16 11:26:48,826 INFO EPOCH 0 - PROGRESS: at 26.58% examples, 214843 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:49,852 INFO EPOCH 0 - PROGRESS: at 35.31% examples, 214713 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:50,889 INFO EPOCH 0 - PROGRESS: at 43.64% examples, 212259 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:51,910 INFO EPOCH 0 - PROGRESS: at 52.37% examples, 212824 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:52,952 INFO EPOCH 0 - PROGRESS: at 61.10% examples, 212548 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:53,972 INFO EPOCH 0 - PROGRESS: at 69.83% examples, 212939 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:54,994 INFO EPOCH 0 - PROGRESS: at 78.16% examples, 212139 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:55,996 INFO EPOCH 0 - PROGRESS: at 86.49% examples, 211885 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:57,006 INFO EPOCH 0 - PROGRESS: at 95.22% examples, 212422 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:57,608 INFO EPOCH 0: training on 2520400 raw words (2520400 effective words) took 11.9s, 211793 effective words/s
+2026-12-16 11:26:58,653 INFO EPOCH 1 - PROGRESS: at 8.73% examples, 212245 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:26:59,697 INFO EPOCH 1 - PROGRESS: at 18.25% examples, 221079 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:00,742 INFO EPOCH 1 - PROGRESS: at 26.98% examples, 217607 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:01,749 INFO EPOCH 1 - PROGRESS: at 35.71% examples, 217780 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:02,789 INFO EPOCH 1 - PROGRESS: at 44.83% examples, 218488 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:03,817 INFO EPOCH 1 - PROGRESS: at 53.96% examples, 219353 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:04,840 INFO EPOCH 1 - PROGRESS: at 62.69% examples, 218744 words/s, in_qsize 2, out_qsize 0
+2026-12-16 11:27:05,874 INFO EPOCH 1 - PROGRESS: at 71.81% examples, 219173 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:06,916 INFO EPOCH 1 - PROGRESS: at 80.94% examples, 219377 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:07,931 INFO EPOCH 1 - PROGRESS: at 90.07% examples, 220101 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:08,960 INFO EPOCH 1 - PROGRESS: at 99.19% examples, 220374 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:09,060 INFO EPOCH 1: training on 2520400 raw words (2520400 effective words) took 11.4s, 220256 effective words/s
+2026-12-16 11:27:10,084 INFO EPOCH 2 - PROGRESS: at 8.33% examples, 206423 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:11,090 INFO EPOCH 2 - PROGRESS: at 17.06% examples, 212498 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:12,102 INFO EPOCH 2 - PROGRESS: at 25.00% examples, 207530 words/s, in_qsize 2, out_qsize 0
+2026-12-16 11:27:13,138 INFO EPOCH 2 - PROGRESS: at 34.12% examples, 211216 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:14,157 INFO EPOCH 2 - PROGRESS: at 42.85% examples, 212152 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:15,189 INFO EPOCH 2 - PROGRESS: at 51.98% examples, 213939 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:16,208 INFO EPOCH 2 - PROGRESS: at 65.86% examples, 232455 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:17,228 INFO EPOCH 2 - PROGRESS: at 80.54% examples, 248713 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:18,250 INFO EPOCH 2 - PROGRESS: at 96.02% examples, 263503 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:18,504 INFO EPOCH 2: training on 2520400 raw words (2520400 effective words) took 9.4s, 267086 effective words/s
+2026-12-16 11:27:19,590 INFO EPOCH 3 - PROGRESS: at 14.68% examples, 364887 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:20,594 INFO EPOCH 3 - PROGRESS: at 29.36% examples, 366594 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:21,613 INFO EPOCH 3 - PROGRESS: at 44.44% examples, 368687 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:22,622 INFO EPOCH 3 - PROGRESS: at 59.12% examples, 368146 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:23,636 INFO EPOCH 3 - PROGRESS: at 74.19% examples, 369513 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:24,647 INFO EPOCH 3 - PROGRESS: at 88.48% examples, 367294 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:25,433 INFO EPOCH 3: training on 2520400 raw words (2520400 effective words) took 6.9s, 367565 effective words/s
+2026-12-16 11:27:26,466 INFO EPOCH 4 - PROGRESS: at 14.68% examples, 360255 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:27,489 INFO EPOCH 4 - PROGRESS: at 28.96% examples, 356059 words/s, in_qsize 2, out_qsize 0
+2026-12-16 11:27:28,500 INFO EPOCH 4 - PROGRESS: at 42.85% examples, 352687 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:29,540 INFO EPOCH 4 - PROGRESS: at 55.15% examples, 338871 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:30,544 INFO EPOCH 4 - PROGRESS: at 63.48% examples, 313394 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:31,571 INFO EPOCH 4 - PROGRESS: at 73.00% examples, 300036 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:32,629 INFO EPOCH 4 - PROGRESS: at 81.34% examples, 285086 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:33,673 INFO EPOCH 4 - PROGRESS: at 91.26% examples, 279309 words/s, in_qsize 1, out_qsize 0
+2026-12-16 11:27:34,647 INFO EPOCH 4: training on 2520400 raw words (2520400 effective words) took 9.2s, 273695 effective words/s
+2026-12-16 11:27:34,652 INFO Word2Vec lifecycle event {'msg': 'training on 12602000 raw words (12602000 effective words) took 48.9s, 257457 effective words/s', 'datetime': '2026-12-16T11:27:34.652913', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'train'}
+2026-12-16 11:27:34,652 INFO Word2Vec lifecycle event {'fname_or_handle': 'C:\\Users\\cglyc\\Documents\\Codex\\2026-12-16\\tugraph-tugraph-person-csv-movie-csv\\outputs\\tugraph-homework2\\results\\node2vec\\node2vec.model', 'separately': 'None', 'sep_limit': 10485760, 'ignore': frozenset(), 'datetime': '2026-12-16T11:27:34.652913', 'gensim': '4.3.3', 'python': '3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]', 'platform': 'Windows-10-10.0.26300-SP0', 'event': 'saving'}
+2026-12-16 11:27:34,699 INFO not storing attribute cum_table
+2026-12-16 11:27:34,710 INFO saved C:\Users\cglyc\Documents\Codex\2026-12-16\tugraph-tugraph-person-csv-movie-csv\outputs\tugraph-homework2\results\node2vec\node2vec.model

@@ -1,0 +1,16 @@
+{
+  "walks": 63010,
+  "tokens": 2520400,
+  "embedding_shape": [
+    6301,
+    32
+  ],
+  "pca_variance_ratio": [
+    0.04063700884580612,
+    0.0401839017868042
+  ],
+  "sampling_seconds": 18.58638210000936,
+  "total_seconds": 70.5369932000176,
+  "pearson_pc1_log_degree": -0.06571272117136226,
+  "pearson_pc2_log_degree": -0.22707102078033045
+}

@@ -1,0 +1,24 @@
+{
+  "source": "https://snap.stanford.edu/data/p2p-Gnutella08.txt.gz",
+  "retrieved_utc": "2026-12-16T03:17:38.400905+00:00",
+  "gzip_sha256": "cb3019062be21e55b03f19a73e88edf34693bafb68ae581621cc7a037fa604a9",
+  "nodes": 6301,
+  "raw_edges": 20777,
+  "unique_directed_edges": 20777,
+  "duplicate_edges_removed": 0,
+  "self_loops": 0,
+  "min_id": 0,
+  "max_id": 6300,
+  "mean_in_degree": 3.2974131090303125,
+  "mean_out_degree": 3.2974131090303125,
+  "zero_out_degree": 3836,
+  "zero_in_degree": 80,
+  "comments": [
+    "# Directed graph (each unordered pair of nodes is saved once): p2p-Gnutella08.txt ",
+    "# Directed Gnutella P2P network from August 8 2002",
+    "# Nodes: 6301 Edges: 20777",
+    "# FromNodeId\tToNodeId"
+  ],
+  "direction": "Original directed graph retained; ordered endpoint pairs deduplicated only",
+  "redistribution": "No explicit redistribution license found on dataset page or index; raw, edge CSV, graph exports and full walk corpus excluded from Git"
+}

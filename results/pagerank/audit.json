@@ -1,0 +1,15 @@
+{
+  "topology": {
+    "weak_components": 2,
+    "strong_components": 4234,
+    "largest_wcc": 6299,
+    "largest_scc": 2068
+  },
+  "native_iterations": 100,
+  "native_score_sum": 0.23668697845399275,
+  "python_no_dangling_redistribution_max_error": 1.6263032587282567e-19,
+  "native_20_to_100_L1": 5.5099029112827094e-05,
+  "canonical_python_score_sum": 1.0000000000000042,
+  "canonical_vs_normalized_native_max_error": 1.732107079294165e-11,
+  "native_rank_vs_indegree_spearman": 0.8670281883518564
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "epoch": 1,
+    "cumulative_loss": 21045978.0,
+    "epoch_loss": 21045978.0
+  },
+  {
+    "epoch": 2,
+    "cumulative_loss": 34855736.0,
+    "epoch_loss": 13809758.0
+  },
+  {
+    "epoch": 3,
+    "cumulative_loss": 45489248.0,
+    "epoch_loss": 10633512.0
+  },
+  {
+    "epoch": 4,
+    "cumulative_loss": 56135332.0,
+    "epoch_loss": 10646084.0
+  },
+  {
+    "epoch": 5,
+    "cumulative_loss": 66795220.0,
+    "epoch_loss": 10659888.0
+  }
+]

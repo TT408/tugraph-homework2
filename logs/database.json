@@ -1,0 +1,5848 @@
+[
+  {
+    "time": "2026-12-16T03:21:38.894920+00:00",
+    "stage": "homework1_before_person",
+    "cypher": "MATCH (n:person) RETURN count(n) AS n",
+    "elapsed_seconds": 0.21072460000868887,
+    "rows": [
+      {
+        "n": 5
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.009331+00:00",
+    "stage": "homework1_before_movie",
+    "cypher": "MATCH (n:movie) RETURN count(n) AS n",
+    "elapsed_seconds": 0.10818100004689768,
+    "rows": [
+      {
+        "n": 8
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.068508+00:00",
+    "stage": "homework1_before_produce",
+    "cypher": "MATCH ()-[r:produce]->() RETURN count(r) AS n",
+    "elapsed_seconds": 0.05147500004386529,
+    "rows": [
+      {
+        "n": 12
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.257949+00:00",
+    "stage": "graphs",
+    "cypher": "CALL dbms.graph.listGraphs()",
+    "elapsed_seconds": 0.18191719998139888,
+    "rows": [
+      {
+        "graph_name": "default",
+        "configuration": "{\"description\":\"\",\"max_size_GB\":4096}"
+      },
+      {
+        "graph_name": "gnutella_homework2",
+        "configuration": "{\"description\":\"SNAP directed Gnutella homework 2\",\"max_size_GB\":10}"
+      },
+      {
+        "graph_name": "movie_homework",
+        "configuration": "{\"description\":\"电影制作关系知识图谱实验\",\"max_size_GB\":10}"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.399937+00:00",
+    "stage": "procedures",
+    "cypher": "CALL dbms.procedures()",
+    "elapsed_seconds": 0.13404560001799837,
+    "rows": [
+      {
+        "name": "db.subgraph",
+        "signature": "db.subgraph(vids::LIST) :: (subgraph::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "db.vertexLabels",
+        "signature": "db.vertexLabels() :: (label::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "db.edgeLabels",
+        "signature": "db.edgeLabels() :: (label::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "db.indexes",
+        "signature": "db.indexes() :: (label::STRING,field::STRING,label_type::STRING,unique::BOOLEAN,pair_unique::BOOLEAN)",
+        "read_only": true
+      },
+      {
+        "name": "db.listLabelIndexes",
+        "signature": "db.listLabelIndexes(label_name::STRING,label_type::STRING) :: (label::STRING,field::STRING,unique::BOOLEAN,pair_unique::BOOLEAN)",
+        "read_only": true
+      },
+      {
+        "name": "db.propertyKeys",
+        "signature": "db.propertyKeys() :: (propertyKey::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "db.warmup",
+        "signature": "db.warmup() :: (time_used::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "db.createVertexLabelByJson",
+        "signature": "db.createVertexLabelByJson(json_data::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.createEdgeLabelByJson",
+        "signature": "db.createEdgeLabelByJson(json_data::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.createVertexLabel",
+        "signature": "db.createVertexLabel(label_name::STRING,field_specs::LIST) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.createLabel",
+        "signature": "db.createLabel(label_type::STRING,label_name::STRING,extra::STRING,field_specs::LIST) :: ()",
+        "read_only": false
+      },
+      {
+        "name": "db.getLabelSchema",
+        "signature": "db.getLabelSchema(label_type::STRING,label_name::STRING) :: (name::STRING,type::STRING,optional::BOOLEAN)",
+        "read_only": true
+      },
+      {
+        "name": "db.getVertexSchema",
+        "signature": "db.getVertexSchema(label::STRING) :: (schema::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "db.getEdgeSchema",
+        "signature": "db.getEdgeSchema(label::STRING) :: (schema::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "db.deleteLabel",
+        "signature": "db.deleteLabel(label_type::STRING,label_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.alterLabelDelFields",
+        "signature": "db.alterLabelDelFields(label_type::STRING,label_name::STRING,del_fields::LIST) :: (record_affected::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "db.alterLabelAddFields",
+        "signature": "db.alterLabelAddFields(label_type::STRING,label_name::STRING,add_field_spec_values::LIST) :: (record_affected::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "db.upsertVertex",
+        "signature": "db.upsertVertex(label_name::STRING,list_data::STRING) :: (total::INTEGER,data_error::INTEGER,index_conflict::INTEGER,insert::INTEGER,update::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "db.upsertVertexByJson",
+        "signature": "db.upsertVertexByJson(label_name::STRING,list_data::STRING) :: (total::INTEGER,data_error::INTEGER,index_conflict::INTEGER,insert::INTEGER,update::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "db.upsertEdge",
+        "signature": "db.upsertEdge(label_name::STRING,start_spec::STRING,end_spec::STRING,list_data::STRING) :: (total::INTEGER,data_error::INTEGER,index_conflict::INTEGER,insert::INTEGER,update::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "db.upsertEdgeByJson",
+        "signature": "db.upsertEdgeByJson(label_name::STRING,start_spec::STRING,end_spec::STRING,list_data::STRING) :: (total::INTEGER,data_error::INTEGER,index_conflict::INTEGER,insert::INTEGER,update::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "db.alterLabelModFields",
+        "signature": "db.alterLabelModFields(label_type::STRING,label_name::STRING,mod_field_specs::LIST) :: (record_affected::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "db.createEdgeLabel",
+        "signature": "db.createEdgeLabel(type_name::STRING,field_specs::LIST) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.addIndex",
+        "signature": "db.addIndex(label_name::STRING,field_name::STRING,unique::BOOLEAN) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.addVertexCompositeIndex",
+        "signature": "db.addVertexCompositeIndex(label_name::STRING,field_names::LIST,unique::BOOLEAN) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.addEdgeIndex",
+        "signature": "db.addEdgeIndex(label_name::STRING,field_name::STRING,unique::BOOLEAN,) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.addFullTextIndex",
+        "signature": "db.addFullTextIndex(is_vertex::BOOLEAN,label_name::STRING,field_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.deleteFullTextIndex",
+        "signature": "db.deleteFullTextIndex(is_vertex::BOOLEAN,label_name::STRING,field_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.rebuildFullTextIndex",
+        "signature": "db.rebuildFullTextIndex(vertex_labels::STRING,edge_labels::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.fullTextIndexes",
+        "signature": "db.fullTextIndexes() :: (is_vertex::BOOLEAN,label::STRING,field::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "db.addEdgeConstraints",
+        "signature": "db.addEdgeConstraints(label_name::STRING,constraints::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.clearEdgeConstraints",
+        "signature": "db.clearEdgeConstraints(label_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.procedures",
+        "signature": "dbms.procedures() :: (name::STRING,signature::STRING,read_only::BOOLEAN)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.meta.countDetail",
+        "signature": "dbms.meta.countDetail() :: (is_vertex::BOOLEAN,label::STRING,count::INTEGER)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.meta.count",
+        "signature": "dbms.meta.count() :: (type::STRING,number::INTEGER)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.meta.refreshCount",
+        "signature": "dbms.meta.refreshCount() :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.isDefaultUserPassword",
+        "signature": "dbms.security.isDefaultUserPassword() :: (isDefaultUserPassword::BOOLEAN)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.changePassword",
+        "signature": "dbms.security.changePassword(current_password::STRING,new_password::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.changeUserPassword",
+        "signature": "dbms.security.changeUserPassword(user_name::STRING,new_password::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.createUser",
+        "signature": "dbms.security.createUser(user_name::STRING,password::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.deleteUser",
+        "signature": "dbms.security.deleteUser(user_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.setUserMemoryLimit",
+        "signature": "dbms.security.setUserMemoryLimit(user_name::STRING,MemoryLimit::INTEGER) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.listUsers",
+        "signature": "dbms.security.listUsers() :: (user_name::STRING,user_info::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.showCurrentUser",
+        "signature": "dbms.security.showCurrentUser() :: (current_user::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.listAllowedHosts",
+        "signature": "dbms.security.listAllowedHosts() :: (host::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.deleteAllowedHosts",
+        "signature": "dbms.security.deleteAllowedHosts(hosts::LIST) :: (record_affected::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.addAllowedHosts",
+        "signature": "dbms.security.addAllowedHosts(hosts::LIST) :: (num_added::INTEGER)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.graph.createGraph",
+        "signature": "dbms.graph.createGraph(graph_name::STRING,description::STRING,max_size_GB::INTEGER) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.graph.deleteGraph",
+        "signature": "dbms.graph.deleteGraph(graph_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.graph.modGraph",
+        "signature": "dbms.graph.modGraph(graph_name::STRING,config::MAP) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.graph.listGraphs",
+        "signature": "dbms.graph.listGraphs() :: (graph_name::STRING,configuration::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.graph.listUserGraphs",
+        "signature": "dbms.graph.listUserGraphs(user_name::STRING) :: (graph_name::STRING,configuration::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.graph.getGraphInfo",
+        "signature": "dbms.graph.getGraphInfo() :: (graph_name::STRING,configuration::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.graph.getGraphSchema",
+        "signature": "dbms.graph.getGraphSchema() :: (schema::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.system.info",
+        "signature": "dbms.system.info() :: (name::STRING,value::ANY)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.config.list",
+        "signature": "dbms.config.list() :: (name::STRING,value::ANY)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.config.update",
+        "signature": "dbms.config.update(updates::MAP) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.takeSnapshot",
+        "signature": "dbms.takeSnapshot() :: (path::STRING)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.listBackupFiles",
+        "signature": "dbms.listBackupFiles() :: (file::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "algo.shortestPath",
+        "signature": "algo.shortestPath(startNode::NODE,endNode::NODE,config::MAP) :: (nodeCount::INTEGER,totalCost::FLOAT,path::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "algo.allShortestPaths",
+        "signature": "algo.allShortestPaths(startNode::NODE,endNode::NODE,config::MAP) :: (nodeIds::LIST,relationshipIds::LIST,cost::LIST)",
+        "read_only": true
+      },
+      {
+        "name": "algo.native.extract",
+        "signature": "algo.native.extract(id::ANY,config::MAP) :: (value::ANY)",
+        "read_only": true
+      },
+      {
+        "name": "algo.pagerank",
+        "signature": "algo.pagerank(num_iterations::INTEGER) :: (node::NODE,pr::FLOAT)",
+        "read_only": true
+      },
+      {
+        "name": "algo.jaccard",
+        "signature": "algo.jaccard(lhs::ANY,) :: (similarity::FLOAT)",
+        "read_only": true
+      },
+      {
+        "name": "spatial.distance",
+        "signature": "spatial.distance(Spatial1::STRING,Spatial2::STRING) :: (distance::DOUBLE)",
+        "read_only": true
+      },
+      {
+        "name": "db.addVertexVectorIndex",
+        "signature": "db.addVertexVectorIndex(label_name::STRING,field_name::STRING,parameter::MAP) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.deleteVertexVectorIndex",
+        "signature": "db.deleteVertexVectorIndex(label_name::STRING,field_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.showVertexVectorIndex",
+        "signature": "db.showVertexVectorIndex() :: (label_name::STRING,field_name::STRING,index_type::STRING,dimension::INTEGER,distance_type::STRING,parameter::MAP,elements_num::INTEGER,memory_usage::INTEGER,deleted_ids_num::INTEGER)",
+        "read_only": true
+      },
+      {
+        "name": "db.vertexVectorKnnSearch",
+        "signature": "db.vertexVectorKnnSearch(label_name::STRING,field_name::STRING,vec::LIST,parameter::MAP) :: (node::NODE,distance::FLOAT)",
+        "read_only": true
+      },
+      {
+        "name": "db.vertexVectorRangeSearch",
+        "signature": "db.vertexVectorRangeSearch(label_name::STRING,field_name::STRING,vec::LIST,parameter::MAP) :: (node::NODE,distance::FLOAT)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.listRoles",
+        "signature": "dbms.security.listRoles() :: (role_name::STRING,role_info::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.createRole",
+        "signature": "dbms.security.createRole(role_name::STRING,desc::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.deleteRole",
+        "signature": "dbms.security.deleteRole(role_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.getUserInfo",
+        "signature": "dbms.security.getUserInfo(user::STRING) :: (user_info::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.getUserMemoryUsage",
+        "signature": "dbms.security.getUserMemoryUsage(user::STRING) :: (memory_usage::INTEGER)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.getUserPermissions",
+        "signature": "dbms.security.getUserPermissions(user::STRING) :: (user_info::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.getRoleInfo",
+        "signature": "dbms.security.getRoleInfo(role::STRING) :: (role_info::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.security.disableRole",
+        "signature": "dbms.security.disableRole(role::STRING,disable::BOOLEAN) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.modRoleDesc",
+        "signature": "dbms.security.modRoleDesc(role::STRING,description::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.rebuildRoleAccessLevel",
+        "signature": "dbms.security.rebuildRoleAccessLevel(role::STRING,access_level::MAP) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.modRoleAccessLevel",
+        "signature": "dbms.security.modRoleAccessLevel(role::STRING,access_level::MAP) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.modRoleFieldAccessLevel",
+        "signature": "dbms.security.modRoleFieldAccessLevel(role::STRING,) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.disableUser",
+        "signature": "dbms.security.disableUser(user::STRING,disable::BOOLEAN) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.setCurrentDesc",
+        "signature": "dbms.security.setCurrentDesc(description::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.setUserDesc",
+        "signature": "dbms.security.setUserDesc(user::STRING,description::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.deleteUserRoles",
+        "signature": "dbms.security.deleteUserRoles(user::STRING,roles::LIST) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.rebuildUserRoles",
+        "signature": "dbms.security.rebuildUserRoles(user::STRING,roles::LIST) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.security.addUserRoles",
+        "signature": "dbms.security.addUserRoles(user::STRING,roles::LIST) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.plugin.loadPlugin",
+        "signature": "db.plugin.loadPlugin(plugin_type::STRING,plugin_name::STRING,plugin_content::ANY,code_type::STRING,plugin_description::STRING,read_only::BOOLEAN,version::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.plugin.deletePlugin",
+        "signature": "db.plugin.deletePlugin(plugin_type::STRING,plugin_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.plugin.getPluginInfo",
+        "signature": "db.plugin.getPluginInfo(plugin_type::STRING,plugin_name::STRING) :: (plugin_description::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "db.plugin.listPlugin",
+        "signature": "db.plugin.listPlugin(plugin_type::STRING,plugin_version::STRING) :: (plugin_description::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "db.plugin.listUserPlugins",
+        "signature": "db.plugin.listUserPlugins() :: (graph::STRING,plugins::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "db.plugin.callPlugin",
+        "signature": "db.plugin.callPlugin(plugin_type::STRING,plugin_name::STRING,param::STRING,timeout::DOUBLE,in_process::BOOLEAN) :: (result::STRING)",
+        "read_only": false
+      },
+      {
+        "name": "db.importor.dataImportor",
+        "signature": "db.importor.dataImportor(description::STRING,content::STRING,continue_on_error::BOOLEAN,thread_nums::INTEGER,delimiter::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.importor.fullImportor",
+        "signature": "db.importor.fullImportor(conf::MAP) :: (result::STRING)",
+        "read_only": false
+      },
+      {
+        "name": "db.importor.fullFileImportor",
+        "signature": "db.importor.fullFileImportor(graph_name::STRING,path::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.importor.schemaImportor",
+        "signature": "db.importor.schemaImportor(description::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.deleteIndex",
+        "signature": "db.deleteIndex(label_name::STRING,field_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.deleteEdgeIndex",
+        "signature": "db.deleteEdgeIndex(label_name::STRING,field_name::STRING) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.deleteCompositeIndex",
+        "signature": "db.deleteCompositeIndex(label_name::STRING,field_name::LIST) :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.flushDB",
+        "signature": "db.flushDB() :: (::NUL)",
+        "read_only": true
+      },
+      {
+        "name": "db.dropDB",
+        "signature": "db.dropDB() :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "db.dropAllVertex",
+        "signature": "db.dropAllVertex() :: (::NUL)",
+        "read_only": false
+      },
+      {
+        "name": "dbms.task.listTasks",
+        "signature": "dbms.task.listTasks() :: (tasks_info::MAP)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.task.terminateTask",
+        "signature": "dbms.task.terminateTask(task_id::STRING) :: (::NUL)",
+        "read_only": true
+      },
+      {
+        "name": "db.monitor.tuGraphInfo",
+        "signature": "db.monitor.tuGraphInfo() :: (request::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "db.monitor.serverInfo",
+        "signature": "db.monitor.serverInfo() :: (cpu::STRING,memory::STRING,disk_rate::STRING,disk_storage::STRING)",
+        "read_only": true
+      },
+      {
+        "name": "dbms.ha.clusterInfo",
+        "signature": "dbms.ha.clusterInfo() :: (cluster_info::LIST,is_master::BOOLEAN)",
+        "read_only": true
+      },
+      {
+        "name": "db.bolt.listRaftNodes",
+        "signature": "db.bolt.listRaftNodes() :: (node_id::INTEGER,ip::STRING,bolt_port::INTEGER,bolt_raft_port::INTEGER,is_leader::BOOLEAN,is_learner::BOOLEAN)",
+        "read_only": true
+      },
+      {
+        "name": "db.bolt.addRaftNode",
+        "signature": "db.bolt.addRaftNode(node_id::INTEGER,ip::STRING,bolt_port::INTEGER,bolt_raft_port::INTEGER) :: ()",
+        "read_only": true
+      },
+      {
+        "name": "db.bolt.addRaftLearnerNode",
+        "signature": "db.bolt.addRaftLearnerNode(node_id::INTEGER,ip::STRING,bolt_port::INTEGER,bolt_raft_port::INTEGER) :: ()",
+        "read_only": true
+      },
+      {
+        "name": "db.bolt.removeRaftNode",
+        "signature": "db.bolt.removeRaftNode(node_id::INTEGER) :: ()",
+        "read_only": true
+      },
+      {
+        "name": "db.bolt.getRaftStatus",
+        "signature": "db.bolt.getRaftStatus() :: (status::STRING)",
+        "read_only": true
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.463964+00:00",
+    "stage": "plugins_CPP_v1",
+    "cypher": "CALL db.plugin.listPlugin('CPP','v1')",
+    "elapsed_seconds": 0.03900779999094084,
+    "rows": []
+  },
+  {
+    "time": "2026-12-16T03:21:39.524607+00:00",
+    "stage": "plugins_CPP_v2",
+    "cypher": "CALL db.plugin.listPlugin('CPP','v2')",
+    "elapsed_seconds": 0.04128460003994405,
+    "rows": []
+  },
+  {
+    "time": "2026-12-16T03:21:39.579715+00:00",
+    "stage": "plugins_PY_v1",
+    "cypher": "CALL db.plugin.listPlugin('PY','v1')",
+    "elapsed_seconds": 0.03640470001846552,
+    "rows": []
+  },
+  {
+    "time": "2026-12-16T03:21:39.634534+00:00",
+    "stage": "plugins_PY_v2",
+    "cypher": "CALL db.plugin.listPlugin('PY','v2')",
+    "elapsed_seconds": 0.03781010000966489,
+    "rows": []
+  },
+  {
+    "time": "2026-12-16T03:21:39.694419+00:00",
+    "stage": "vertex_labels",
+    "cypher": "CALL db.vertexLabels()",
+    "elapsed_seconds": 0.040020399959757924,
+    "rows": [
+      {
+        "label": "Host"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.763820+00:00",
+    "stage": "edge_labels",
+    "cypher": "CALL db.edgeLabels()",
+    "elapsed_seconds": 0.04902470001252368,
+    "rows": [
+      {
+        "label": "CONNECTS"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.820231+00:00",
+    "stage": "schema",
+    "cypher": "CALL dbms.graph.getGraphSchema()",
+    "elapsed_seconds": 0.0369969000457786,
+    "rows": [
+      {
+        "schema": "{\"schema\":[{\"detach_property\":true,\"label\":\"Host\",\"primary\":\"id\",\"properties\":[{\"index\":true,\"name\":\"id\",\"optional\":false,\"type\":\"INT64\",\"unique\":true}],\"type\":\"VERTEX\"},{\"constraints\":[[\"Host\",\"Host\"]],\"detach_property\":true,\"label\":\"CONNECTS\",\"type\":\"EDGE\"}]}"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:39.969023+00:00",
+    "stage": "export_existing_hosts",
+    "cypher": "MATCH (h:Host) RETURN h.id AS id",
+    "elapsed_seconds": 0.07063179998658597,
+    "rows": {
+      "count": 26,
+      "preview": [
+        {
+          "id": 0
+        },
+        {
+          "id": 250
+        },
+        {
+          "id": 500
+        },
+        {
+          "id": 750
+        },
+        {
+          "id": 1000
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-16T03:21:40.073624+00:00",
+    "stage": "import_hosts_0",
+    "cypher": "Batch CREATE; sha256=e8e894a4e249a93a4111d6b7feb694a6444f5eac4074877a41c5901809112a38",
+    "elapsed_seconds": 0.08399480005027726,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.144176+00:00",
+    "stage": "import_hosts_250",
+    "cypher": "Batch CREATE; sha256=5bc6cc070d671d110570f6e9c87e9371cf01ad0bad8004aae8cb5d0c7a3c4560",
+    "elapsed_seconds": 0.04704509995644912,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.325417+00:00",
+    "stage": "import_hosts_500",
+    "cypher": "Batch CREATE; sha256=ba9b2b38e292063aad1ff68a785b994a63c75f466c34e13fed1275d06a363c1d",
+    "elapsed_seconds": 0.15564010001253337,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.400708+00:00",
+    "stage": "import_hosts_750",
+    "cypher": "Batch CREATE; sha256=038d4a04331909aa1201d18b94b75ee043fa4fce961fa14125eef7900b7ed1d6",
+    "elapsed_seconds": 0.056219999969471246,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.473388+00:00",
+    "stage": "import_hosts_1000",
+    "cypher": "Batch CREATE; sha256=224a24ff2264025fb44cefa01605378c84adb6d952637098c32f9e357093e823",
+    "elapsed_seconds": 0.04559930000687018,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.569586+00:00",
+    "stage": "import_hosts_1250",
+    "cypher": "Batch CREATE; sha256=490766d7d5c2afe85df62de94e2f75124b8e074f61fd62c0db28e4f566d1f74f",
+    "elapsed_seconds": 0.07436630001757294,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.648475+00:00",
+    "stage": "import_hosts_1500",
+    "cypher": "Batch CREATE; sha256=5cf49e04dd408fa000f41cc8b9d7fa06d4a77f941aa69884ecf00424b60b062c",
+    "elapsed_seconds": 0.051646400010213256,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.717763+00:00",
+    "stage": "import_hosts_1750",
+    "cypher": "Batch CREATE; sha256=9a4be7756efc774d995440a76f86712db44d6cc8fec2ecfe4ead35394ee9aeb0",
+    "elapsed_seconds": 0.04709900001762435,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.785969+00:00",
+    "stage": "import_hosts_2000",
+    "cypher": "Batch CREATE; sha256=988770fb25b04476103b906ed51a043320a991779b037d8d05f9e365af599019",
+    "elapsed_seconds": 0.048598900029901415,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.871796+00:00",
+    "stage": "import_hosts_2250",
+    "cypher": "Batch CREATE; sha256=751b96b205369dd15e3a6815c762d84de2449d8cccbc213c99ce0141d695128a",
+    "elapsed_seconds": 0.06445589999202639,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:40.945821+00:00",
+    "stage": "import_hosts_2500",
+    "cypher": "Batch CREATE; sha256=1de5d6ce9caa6bbda01d6ad50821636b427cbe2ce7c11033938992f29cddc898",
+    "elapsed_seconds": 0.050896599947009236,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.022342+00:00",
+    "stage": "import_hosts_2750",
+    "cypher": "Batch CREATE; sha256=224ce32d6649f92b237648621708cfaa2e78dbb4fd82b3b27f8f8636ad8a1730",
+    "elapsed_seconds": 0.04954150004778057,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.104298+00:00",
+    "stage": "import_hosts_3000",
+    "cypher": "Batch CREATE; sha256=b63343ecaf302af3468dc7bb35b862c8089b157587035429b67213092c7d1cba",
+    "elapsed_seconds": 0.05827939999289811,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.184418+00:00",
+    "stage": "import_hosts_3250",
+    "cypher": "Batch CREATE; sha256=e8cd98b77fd6fa836ca159deae965c4b29bd57866328b2480e2bc3603b12b5a2",
+    "elapsed_seconds": 0.056454500008840114,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.296865+00:00",
+    "stage": "import_hosts_3500",
+    "cypher": "Batch CREATE; sha256=538046ca4439786db8e1893813a2ea597242414d17a1bc226c61ca26fd648ef6",
+    "elapsed_seconds": 0.09101819997886196,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.376279+00:00",
+    "stage": "import_hosts_3750",
+    "cypher": "Batch CREATE; sha256=2c82f236fd73386e9e15e15bd65e6a17acd388f31097466ccdd51097b92d9bdd",
+    "elapsed_seconds": 0.05480360001092777,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.451010+00:00",
+    "stage": "import_hosts_4000",
+    "cypher": "Batch CREATE; sha256=19455222a458c796ba7db4bc37e00f0761451753e6518379339726ea2c4fe88b",
+    "elapsed_seconds": 0.04882799996994436,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.523210+00:00",
+    "stage": "import_hosts_4250",
+    "cypher": "Batch CREATE; sha256=d78a567b35575b8da5b5bd9629b973f7c8cf6ded80177d99cde13be7b5c7c85e",
+    "elapsed_seconds": 0.05031540000345558,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.630002+00:00",
+    "stage": "import_hosts_4500",
+    "cypher": "Batch CREATE; sha256=a1c6cd78f9014e983e6fe4d8b53abd235b0c2af652d43233f2d506a2bb4ac42d",
+    "elapsed_seconds": 0.08230460004415363,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.703197+00:00",
+    "stage": "import_hosts_4750",
+    "cypher": "Batch CREATE; sha256=05b71520ebf7ff7035cfb8436d1befed4b660eb66bcae54d3d61ccc249881e41",
+    "elapsed_seconds": 0.04817389999516308,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.802080+00:00",
+    "stage": "import_hosts_5000",
+    "cypher": "Batch CREATE; sha256=64d142fcf21f44e44ba124c8bcd2dc67055e920f00af0c8f420dc3561f49bb8d",
+    "elapsed_seconds": 0.07347630005097017,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:41.915917+00:00",
+    "stage": "import_hosts_5250",
+    "cypher": "Batch CREATE; sha256=64b6bcdf21e391ed6ee40bd679c4daea08c1fe0452851785300a2477e4bff10d",
+    "elapsed_seconds": 0.09232530003646389,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.037218+00:00",
+    "stage": "import_hosts_5500",
+    "cypher": "Batch CREATE; sha256=fa2a00743a950f987967578b1a7c415ab430faac18096ec16c4a50cd35ab689d",
+    "elapsed_seconds": 0.09620080003514886,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.184380+00:00",
+    "stage": "import_hosts_5750",
+    "cypher": "Batch CREATE; sha256=1107c322b6ff530dc289b37df2015565bbdc30f93e16fd9cb2ae775e7e49cbf6",
+    "elapsed_seconds": 0.12180829996941611,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.300224+00:00",
+    "stage": "import_hosts_6000",
+    "cypher": "Batch CREATE; sha256=901970dd6ef3b640a238ef3789278ecb890b2cac66965de6ebd7334e22d5c5b9",
+    "elapsed_seconds": 0.0688918000087142,
+    "rows": [
+      {
+        "<SUMMARY>": "created 250 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.368127+00:00",
+    "stage": "import_hosts_6250",
+    "cypher": "Batch CREATE; sha256=45c046f717538ba0055649d7f6fc9ff5d5f3b52e2941785b9cbe9eafb39ef0b2",
+    "elapsed_seconds": 0.03823770000599325,
+    "rows": [
+      {
+        "<SUMMARY>": "created 25 vertices, created 0 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.437246+00:00",
+    "stage": "export_existing_edges",
+    "cypher": "MATCH (s:Host)-[:CONNECTS]->(t:Host) RETURN s.id AS source,t.id AS target",
+    "elapsed_seconds": 0.0443311000126414,
+    "rows": {
+      "count": 0,
+      "preview": []
+    }
+  },
+  {
+    "time": "2026-12-16T03:21:42.530438+00:00",
+    "stage": "import_edges_0",
+    "cypher": "Batch CREATE; sha256=fdfa8f440d4c366c713a2b4011b3cb1008192a979b3fab076752a64cde63fab6",
+    "elapsed_seconds": 0.05290389998117462,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.605753+00:00",
+    "stage": "import_edges_50",
+    "cypher": "Batch CREATE; sha256=fc080b007061fac6ad0f1c0cdd4028421134427effa15b8ffebc8f1f17610382",
+    "elapsed_seconds": 0.04971499997191131,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.691535+00:00",
+    "stage": "import_edges_100",
+    "cypher": "Batch CREATE; sha256=cc9ba6ac19c228c2a2f5aae10a08c8557e58aa2491d697aa46270e5932b9c254",
+    "elapsed_seconds": 0.061820600007195026,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.764061+00:00",
+    "stage": "import_edges_150",
+    "cypher": "Batch CREATE; sha256=ad810f89ca7b603828a86700bf4b1f80afdfedeccb02012bc62266caa20e3d44",
+    "elapsed_seconds": 0.04635210003471002,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.835788+00:00",
+    "stage": "import_edges_200",
+    "cypher": "Batch CREATE; sha256=dd18dda0f2ab8bc82665b0d961c19d93ffdbc797ab766483184b76c2f2325d72",
+    "elapsed_seconds": 0.046077100036200136,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.913589+00:00",
+    "stage": "import_edges_250",
+    "cypher": "Batch CREATE; sha256=40a2d45762d64596675a86a449104c467c2aa49f812639ef85b9c6b34b0d815d",
+    "elapsed_seconds": 0.049886499997228384,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:42.987606+00:00",
+    "stage": "import_edges_300",
+    "cypher": "Batch CREATE; sha256=93b17f66eb745dcff36898ee34bdd813199ac5be31181c330b8de8eb802e781e",
+    "elapsed_seconds": 0.048204799997620285,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.060418+00:00",
+    "stage": "import_edges_350",
+    "cypher": "Batch CREATE; sha256=2ab4c307d3133afba16b7e98c61c97117f72193b03f9eadc8ee1d3118e453edc",
+    "elapsed_seconds": 0.045379399962257594,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.140025+00:00",
+    "stage": "import_edges_400",
+    "cypher": "Batch CREATE; sha256=dc1819b625f2118a348b06a438f3bd3993cb8f425dc40059724e8c50152dc2cb",
+    "elapsed_seconds": 0.05383160000201315,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.253748+00:00",
+    "stage": "import_edges_450",
+    "cypher": "Batch CREATE; sha256=82ea43f35863266bc5f8d013ffa496734247ffa018d47ff58e2171aade13e831",
+    "elapsed_seconds": 0.04878009995445609,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.332305+00:00",
+    "stage": "import_edges_500",
+    "cypher": "Batch CREATE; sha256=510dc7f861554d3c12653666a1c768594d5300c4d8764a8565ea5239b50a83ef",
+    "elapsed_seconds": 0.051086399995256215,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.408052+00:00",
+    "stage": "import_edges_550",
+    "cypher": "Batch CREATE; sha256=d0038a323167aa1d21e38c176782d1fd9d1b463b503bfab48871edd9c7ad0c89",
+    "elapsed_seconds": 0.050042100017890334,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.479977+00:00",
+    "stage": "import_edges_600",
+    "cypher": "Batch CREATE; sha256=9e2e2a6d4eadfa6ecc9b57f2c367300b276404e5c9b48b7de9b9e8d9d9cb81da",
+    "elapsed_seconds": 0.046810800035018474,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.559735+00:00",
+    "stage": "import_edges_650",
+    "cypher": "Batch CREATE; sha256=0e5c0f888ebfead4e7214445e2ad34b45b56a7832bac29ee6eb524544c7c76d6",
+    "elapsed_seconds": 0.049321800004690886,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.634241+00:00",
+    "stage": "import_edges_700",
+    "cypher": "Batch CREATE; sha256=703153a3e7912307ebae7beb78647be77f09c0cd43f369d8c183883675afeedf",
+    "elapsed_seconds": 0.04767060000449419,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.703665+00:00",
+    "stage": "import_edges_750",
+    "cypher": "Batch CREATE; sha256=c31fdb4e50c2f6f0ddc8933b9fc983e8551a0a4fd346724ec44b82c72c8453b1",
+    "elapsed_seconds": 0.04445559997111559,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.780383+00:00",
+    "stage": "import_edges_800",
+    "cypher": "Batch CREATE; sha256=e32d6bf0cd771fb243498a1e61381a90d476aaa0946b4abe9961356280a81e8d",
+    "elapsed_seconds": 0.050991900032386184,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.860590+00:00",
+    "stage": "import_edges_850",
+    "cypher": "Batch CREATE; sha256=d1f35666989bb10a1731c4e38e7056394fdf8cf086fd4a27f6a3c91bfbaf1bb1",
+    "elapsed_seconds": 0.05542860005516559,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:43.938111+00:00",
+    "stage": "import_edges_900",
+    "cypher": "Batch CREATE; sha256=8a8fba87203595fd79342ef4aaeaf4f8377c14018ac53b08bd8c4208cee1d4a2",
+    "elapsed_seconds": 0.0517346000415273,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.023304+00:00",
+    "stage": "import_edges_950",
+    "cypher": "Batch CREATE; sha256=affbae01091fe00f9bc8d8a07ae89dd04693ae3058da48bb03f6c40ae75d537d",
+    "elapsed_seconds": 0.052264300000388175,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.119855+00:00",
+    "stage": "import_edges_1000",
+    "cypher": "Batch CREATE; sha256=01efc7b2283638ab62843fecea535058a1718f24bf7a10bc424328c5f9598ed7",
+    "elapsed_seconds": 0.07074380002450198,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.201425+00:00",
+    "stage": "import_edges_1050",
+    "cypher": "Batch CREATE; sha256=731eb8c67a49aee760119458627487f2b9d29f643a22c7dda40a4702714d5a81",
+    "elapsed_seconds": 0.05035390000557527,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.275582+00:00",
+    "stage": "import_edges_1100",
+    "cypher": "Batch CREATE; sha256=cbd01e0a5c244b368f7d2c709c7b48cd7fcdded9fa7d9d73614e41e311cd4555",
+    "elapsed_seconds": 0.049114499997813255,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.349492+00:00",
+    "stage": "import_edges_1150",
+    "cypher": "Batch CREATE; sha256=8be235e5c479911ed06820c75408771953027c553380e9e4bf958fdfa39b6120",
+    "elapsed_seconds": 0.046284600044600666,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.420213+00:00",
+    "stage": "import_edges_1200",
+    "cypher": "Batch CREATE; sha256=c23b934e06fb33dbd6f2082e69d80f3db7c88d94e6ef5f9d7f7ea0f7ba577ee8",
+    "elapsed_seconds": 0.04621689999476075,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.501053+00:00",
+    "stage": "import_edges_1250",
+    "cypher": "Batch CREATE; sha256=e760f09554de404cb9284af2770515907cbea87f435c58bcfbaccc13af0fc0e0",
+    "elapsed_seconds": 0.054793400049675256,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.579021+00:00",
+    "stage": "import_edges_1300",
+    "cypher": "Batch CREATE; sha256=7aa1a305f647868667cc447659326be09eb95da9faf7ff38f5e25d5273f7d3b7",
+    "elapsed_seconds": 0.048063999973237514,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.653848+00:00",
+    "stage": "import_edges_1350",
+    "cypher": "Batch CREATE; sha256=5d6f1eac6a81256a6c75c9705d27ceb4b3ead45401d6673e910cba5213aec79d",
+    "elapsed_seconds": 0.048801700002513826,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.735350+00:00",
+    "stage": "import_edges_1400",
+    "cypher": "Batch CREATE; sha256=5280c97a3b6cb550bd4fe980fd34dc95ef45fa8ac69e3b2761cd328dc0cf118c",
+    "elapsed_seconds": 0.052624600008130074,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.810759+00:00",
+    "stage": "import_edges_1450",
+    "cypher": "Batch CREATE; sha256=516d350920694e53f8313fc4d49d3fe9392e8057fd4dab88d2de34b4c4fe3c48",
+    "elapsed_seconds": 0.0482456999598071,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:44.882162+00:00",
+    "stage": "import_edges_1500",
+    "cypher": "Batch CREATE; sha256=58868f27f5491497eeb723c30a68039058c1dc641c625b3521490965c8785cfd",
+    "elapsed_seconds": 0.044660499959718436,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.006967+00:00",
+    "stage": "import_edges_1550",
+    "cypher": "Batch CREATE; sha256=fefab64a6813f2f1007b3f8fed1f1d840d4f8dec4e81dfbef64d4fd7b0f51e2b",
+    "elapsed_seconds": 0.06698850000975654,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.089553+00:00",
+    "stage": "import_edges_1600",
+    "cypher": "Batch CREATE; sha256=c02fc122f33cc9709ce79346347dfe5ac17f404ce6d31d5d338fabd657c514aa",
+    "elapsed_seconds": 0.045955499983392656,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.174759+00:00",
+    "stage": "import_edges_1650",
+    "cypher": "Batch CREATE; sha256=997c9f126debae178c15a609f0a682bb0bb9917d681520e2d221a808e34ca5e5",
+    "elapsed_seconds": 0.052821599994786084,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.249952+00:00",
+    "stage": "import_edges_1700",
+    "cypher": "Batch CREATE; sha256=947d9100ea57564fbf39399e18d545f80e06eaa1c2a87df9f1ea239050896983",
+    "elapsed_seconds": 0.045057699957396835,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.326876+00:00",
+    "stage": "import_edges_1750",
+    "cypher": "Batch CREATE; sha256=548fb33c540c8c06ef992ad4da20445d58c5deb03ae608f7880ef8169edea2f4",
+    "elapsed_seconds": 0.04546989995287731,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.414370+00:00",
+    "stage": "import_edges_1800",
+    "cypher": "Batch CREATE; sha256=6e29f724b125287dd51c8ce932e8b8e28cba45c8b2294c432be045f07ba2b61c",
+    "elapsed_seconds": 0.05538409994915128,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.499338+00:00",
+    "stage": "import_edges_1850",
+    "cypher": "Batch CREATE; sha256=984d1c96bb53480effac1789447fb216aeed1170db5d42aaf7f5ddfee8286629",
+    "elapsed_seconds": 0.04954489995725453,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.624051+00:00",
+    "stage": "import_edges_1900",
+    "cypher": "Batch CREATE; sha256=cca7d87cde37dc6989aab6f4cbbfbaa122402a7f2301f1175caf88df393f53ba",
+    "elapsed_seconds": 0.09268990001874045,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.695569+00:00",
+    "stage": "import_edges_1950",
+    "cypher": "Batch CREATE; sha256=3cb9aa8d5addd02a6f825ad860ced640cdb6fd69e027fc7ce6bf7ed217b5000a",
+    "elapsed_seconds": 0.04304790002061054,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.780739+00:00",
+    "stage": "import_edges_2000",
+    "cypher": "Batch CREATE; sha256=cbceaa6d0709febadbeb4439f134d20d457d62d36062fd3657fa6bc9dd26c5e0",
+    "elapsed_seconds": 0.05210819997591898,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.857161+00:00",
+    "stage": "import_edges_2050",
+    "cypher": "Batch CREATE; sha256=f3d6b175bb52c4487178c44b53815af51045f5213d0c799f89fa9612f8b7f5f3",
+    "elapsed_seconds": 0.04687779996311292,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:45.935148+00:00",
+    "stage": "import_edges_2100",
+    "cypher": "Batch CREATE; sha256=068b7398fa1018a4667c1852b61f30cd554600adc73af0a13c06bb9d889d6784",
+    "elapsed_seconds": 0.04522329999599606,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.008374+00:00",
+    "stage": "import_edges_2150",
+    "cypher": "Batch CREATE; sha256=c2cbc439d3fc2caa7bd47d06a364acd61adbcfd01bacb71349ef80997873eb8b",
+    "elapsed_seconds": 0.04469979996792972,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.083622+00:00",
+    "stage": "import_edges_2200",
+    "cypher": "Batch CREATE; sha256=0bd57fa1ec5db68853f971b33954e64d36aee9f953b941c6116c0f7ce75c89e7",
+    "elapsed_seconds": 0.04596800002036616,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.167413+00:00",
+    "stage": "import_edges_2250",
+    "cypher": "Batch CREATE; sha256=4c1ee4e990537819713a4d756720b3c612061899ed7cbaa61a32e8dd684b9b58",
+    "elapsed_seconds": 0.05300730001181364,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.254069+00:00",
+    "stage": "import_edges_2300",
+    "cypher": "Batch CREATE; sha256=ef32fb1fedc107a9d2e719ea8c90bad5ba8dfbc8aa1fa1096e045cecfe0211f4",
+    "elapsed_seconds": 0.050218300020787865,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.336133+00:00",
+    "stage": "import_edges_2350",
+    "cypher": "Batch CREATE; sha256=f865687b842f7df22772e02e84144e12e23e51c4192319873d5dda3c93a29336",
+    "elapsed_seconds": 0.05329579999670386,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.414618+00:00",
+    "stage": "import_edges_2400",
+    "cypher": "Batch CREATE; sha256=a51546c8c93d1e719346db3ce702b85333cb790188c58b376e7e9bece018bbad",
+    "elapsed_seconds": 0.04498450004030019,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.497796+00:00",
+    "stage": "import_edges_2450",
+    "cypher": "Batch CREATE; sha256=13280f589496de2853ff45f677879730aae0d36578c9130a88da16088c8d2ae3",
+    "elapsed_seconds": 0.047763200011104345,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.591638+00:00",
+    "stage": "import_edges_2500",
+    "cypher": "Batch CREATE; sha256=04145b47ff60c0b33bd19ac0b32b61f9a23ac7bcc82fbdac7ddffe3a33b180a5",
+    "elapsed_seconds": 0.06003289995715022,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.675836+00:00",
+    "stage": "import_edges_2550",
+    "cypher": "Batch CREATE; sha256=ed9e499c090f627e0adce4956a35d69a6b034829a94a07827e9508ca0f681f83",
+    "elapsed_seconds": 0.04886209999676794,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.764979+00:00",
+    "stage": "import_edges_2600",
+    "cypher": "Batch CREATE; sha256=673934e870ea772d4dc47717fab6849dca40356f2360868c4e4e16565ca6ad70",
+    "elapsed_seconds": 0.05287110002245754,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.853089+00:00",
+    "stage": "import_edges_2650",
+    "cypher": "Batch CREATE; sha256=067d8678553e71e1d0f6f5009c13aa13de02908e84e534088f4dad86b2a9a8eb",
+    "elapsed_seconds": 0.05245370004558936,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:46.941853+00:00",
+    "stage": "import_edges_2700",
+    "cypher": "Batch CREATE; sha256=0f4e675c6eb30fab64566e898f53404a7e1a41222921dbd1b8b5a699a18f7b88",
+    "elapsed_seconds": 0.05064570001559332,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.041867+00:00",
+    "stage": "import_edges_2750",
+    "cypher": "Batch CREATE; sha256=369717669f47fc734564678b578aa871ce41553ce7595f6c65549bfac4ee76f5",
+    "elapsed_seconds": 0.05855149996932596,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.128354+00:00",
+    "stage": "import_edges_2800",
+    "cypher": "Batch CREATE; sha256=ed53e63c6cc4f4c26a0f42879079e87bac51f67b142dd25b832f396d0043430d",
+    "elapsed_seconds": 0.04627689998596907,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.224633+00:00",
+    "stage": "import_edges_2850",
+    "cypher": "Batch CREATE; sha256=eca2e11efc580ac8c3b810880305259e1017015281508c0f774605e398ffb840",
+    "elapsed_seconds": 0.05905520002124831,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.306166+00:00",
+    "stage": "import_edges_2900",
+    "cypher": "Batch CREATE; sha256=b4b79aa153bfabbde1671d197ec886aedc5fcfe99f33ebcf4741b7e6143de4ae",
+    "elapsed_seconds": 0.047737799992319196,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.384570+00:00",
+    "stage": "import_edges_2950",
+    "cypher": "Batch CREATE; sha256=9d3f3ae51d3dad29b9b9f2c67860808b01930b32fbc61d449eaf83c5bdd6d918",
+    "elapsed_seconds": 0.044915599981322885,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.468257+00:00",
+    "stage": "import_edges_3000",
+    "cypher": "Batch CREATE; sha256=f3dd3d4281d1f71478757473343f91e0d93e78d37abc81cf0b0dff82732fbbf7",
+    "elapsed_seconds": 0.04983700002776459,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.547366+00:00",
+    "stage": "import_edges_3050",
+    "cypher": "Batch CREATE; sha256=388d342994711a7a40c0983f309b269e6d52064650c5f21af5bdcbd48cd5ee66",
+    "elapsed_seconds": 0.04710269998759031,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.628018+00:00",
+    "stage": "import_edges_3100",
+    "cypher": "Batch CREATE; sha256=2dca9ea5ea39896f81c87fca4a1f734306289cd11d99316a7a5815ea526138d4",
+    "elapsed_seconds": 0.044536199944559485,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.721733+00:00",
+    "stage": "import_edges_3150",
+    "cypher": "Batch CREATE; sha256=b91b408b6fb2f2561b6eb6bcd2a8361f669c1a25af4e869bec9f26ac63b030e6",
+    "elapsed_seconds": 0.0615018000244163,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.799814+00:00",
+    "stage": "import_edges_3200",
+    "cypher": "Batch CREATE; sha256=5b521f27e48c2909e100df50ca891c1eb75bbedae179b79239faf5727271e402",
+    "elapsed_seconds": 0.043521300016436726,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.879866+00:00",
+    "stage": "import_edges_3250",
+    "cypher": "Batch CREATE; sha256=55e2f61398c4a90f3ea96503cd9f0f4975ae929254bc3923503780046d49137b",
+    "elapsed_seconds": 0.04509859997779131,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:47.975192+00:00",
+    "stage": "import_edges_3300",
+    "cypher": "Batch CREATE; sha256=949285390108824c5b82a2508d4032fcf51d006add0905681a6bc26dfde07174",
+    "elapsed_seconds": 0.05882709997240454,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.057488+00:00",
+    "stage": "import_edges_3350",
+    "cypher": "Batch CREATE; sha256=c35c26b894c6c8977cbba4cc00efbbf678d1517405bb63d093eabfdcc0165a80",
+    "elapsed_seconds": 0.05029330000979826,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.149135+00:00",
+    "stage": "import_edges_3400",
+    "cypher": "Batch CREATE; sha256=e72146af071193f456d1c5e02c6bd550fdf81b87be8845cd4f7f8e72b31005c0",
+    "elapsed_seconds": 0.05906010000035167,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.224377+00:00",
+    "stage": "import_edges_3450",
+    "cypher": "Batch CREATE; sha256=734f878ca62a19ff69270588baf3be87cf56a332b236f3952de7db17db9ebd60",
+    "elapsed_seconds": 0.04351340001448989,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.307135+00:00",
+    "stage": "import_edges_3500",
+    "cypher": "Batch CREATE; sha256=093f83725274c1b56efec7654288e4a196ea25daa2f290805e55b9a1a99fcc6b",
+    "elapsed_seconds": 0.04833479999797419,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.432397+00:00",
+    "stage": "import_edges_3550",
+    "cypher": "Batch CREATE; sha256=4d17bfd867a9dc7ab32bdd85ba2a84d96d7819321c9e212ee9cd8204183beb54",
+    "elapsed_seconds": 0.09024779999163002,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.517418+00:00",
+    "stage": "import_edges_3600",
+    "cypher": "Batch CREATE; sha256=1a2b31945ac0403e71b2ba5800a87e8c6e0295d8b8d7bf7710c5b09bbd39923c",
+    "elapsed_seconds": 0.05194089998258278,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.624752+00:00",
+    "stage": "import_edges_3650",
+    "cypher": "Batch CREATE; sha256=affd2cb8ef82af2a33137dbceff0fd3502a617ddf7ce65e388689df88d2664ba",
+    "elapsed_seconds": 0.06820540002081543,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.705840+00:00",
+    "stage": "import_edges_3700",
+    "cypher": "Batch CREATE; sha256=4dd43db03f80b6c764fbdf49d5b970270d754f5296dbf566cd43ab3891c90e63",
+    "elapsed_seconds": 0.04736950004007667,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.797068+00:00",
+    "stage": "import_edges_3750",
+    "cypher": "Batch CREATE; sha256=0f0b4e7e3e4966dea5db799f0d9749f2a09be7d0e6fa3cf91b6c7bc31861f491",
+    "elapsed_seconds": 0.053721000032965094,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.896080+00:00",
+    "stage": "import_edges_3800",
+    "cypher": "Batch CREATE; sha256=88bb13fba167f5d3d0fe943c230cdee38c677df34b5abc8e7efa5b8a1f4a5697",
+    "elapsed_seconds": 0.06005279999226332,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:48.984146+00:00",
+    "stage": "import_edges_3850",
+    "cypher": "Batch CREATE; sha256=70a0e8c18f9da2abbc76eb2022881deccf0eece4e6c2e4723a36ba59644c0b4e",
+    "elapsed_seconds": 0.05036539997672662,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.068095+00:00",
+    "stage": "import_edges_3900",
+    "cypher": "Batch CREATE; sha256=3919914c30a6a68304376b37a667f45d0ded9225b6ddd83b7eda0509264d0352",
+    "elapsed_seconds": 0.04701630002819002,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.158532+00:00",
+    "stage": "import_edges_3950",
+    "cypher": "Batch CREATE; sha256=01240ce1c3b296a5907ebac05f601ee91ba38410f35217d06d81d031555df319",
+    "elapsed_seconds": 0.05305470002349466,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.247097+00:00",
+    "stage": "import_edges_4000",
+    "cypher": "Batch CREATE; sha256=b7b65cdaf2d9dbeb69e8458bfb13b12bc87d3446cff65e741473ec3a339d09d5",
+    "elapsed_seconds": 0.04504830000223592,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.346365+00:00",
+    "stage": "import_edges_4050",
+    "cypher": "Batch CREATE; sha256=5abcec753c37d581641f1965da72dec60326829cf757bbe9d0cb2dad973bb314",
+    "elapsed_seconds": 0.057543400034774095,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.428193+00:00",
+    "stage": "import_edges_4100",
+    "cypher": "Batch CREATE; sha256=582a533dc1ee75f42577d9faf8e1d374fa715fc1f37dd6f3bf842bab0840f19f",
+    "elapsed_seconds": 0.047008799971081316,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.531869+00:00",
+    "stage": "import_edges_4150",
+    "cypher": "Batch CREATE; sha256=1fabcc9a095967e67195bc5e0ee35b2958ec3c1ee392d3373336ba06d8a95742",
+    "elapsed_seconds": 0.05920830002287403,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.619407+00:00",
+    "stage": "import_edges_4200",
+    "cypher": "Batch CREATE; sha256=8862d2f64c136c44181490a2aeca0b6935962ffa13b9ab12d55217a94d0aeb53",
+    "elapsed_seconds": 0.04744520003441721,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.704358+00:00",
+    "stage": "import_edges_4250",
+    "cypher": "Batch CREATE; sha256=5f81ece0efab6c98d4c5fec503947f69a8754fae63d938a49d2badb9bcf7466a",
+    "elapsed_seconds": 0.04560710000805557,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.810375+00:00",
+    "stage": "import_edges_4300",
+    "cypher": "Batch CREATE; sha256=92822b14af51213d4eac9bfa459f24b968d5a268a1f3ffd213874e1ed4fde539",
+    "elapsed_seconds": 0.06405799998901784,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:49.899238+00:00",
+    "stage": "import_edges_4350",
+    "cypher": "Batch CREATE; sha256=92410f2306be44b1f8148588c2606c297a901fde076e9416d8f895484a37ff40",
+    "elapsed_seconds": 0.046552499989047647,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.012976+00:00",
+    "stage": "import_edges_4400",
+    "cypher": "Batch CREATE; sha256=1d34b5b4a0af9537148408b05abaaa5d96c4480b87bf268f813e6fb97ec1a83b",
+    "elapsed_seconds": 0.06026419997215271,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.123095+00:00",
+    "stage": "import_edges_4450",
+    "cypher": "Batch CREATE; sha256=2e6e9f91b1f1b5cb0d451cd1d3f374dd4f884cf2d1059220bf7f392293e58409",
+    "elapsed_seconds": 0.06078870000783354,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.243363+00:00",
+    "stage": "import_edges_4500",
+    "cypher": "Batch CREATE; sha256=0f12e7083d9bfd9302792978d0bd2be52f03adf0d41d53c906ae6bcce0b0a92a",
+    "elapsed_seconds": 0.07689440000103787,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.330146+00:00",
+    "stage": "import_edges_4550",
+    "cypher": "Batch CREATE; sha256=d192c8de1a60193a2fb34b50a27beca1820d74b06f63a30d368cf1ced439df0a",
+    "elapsed_seconds": 0.04838599998038262,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.427741+00:00",
+    "stage": "import_edges_4600",
+    "cypher": "Batch CREATE; sha256=373d0c9427ce6b370292f7a4a644264a62d50c96ab75bf23e3afa9af0fc2c7fa",
+    "elapsed_seconds": 0.05469009996159002,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.508325+00:00",
+    "stage": "import_edges_4650",
+    "cypher": "Batch CREATE; sha256=eeaf31314c75ddf8fdf1da72328985a5999a9fd3b5cf93a4a52db20f133fd131",
+    "elapsed_seconds": 0.046825300029013306,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.603780+00:00",
+    "stage": "import_edges_4700",
+    "cypher": "Batch CREATE; sha256=054de2ababa876ea76d64ee4957183f862ad3fcfca966da78333ac288888763d",
+    "elapsed_seconds": 0.047223800036590546,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.706271+00:00",
+    "stage": "import_edges_4750",
+    "cypher": "Batch CREATE; sha256=511a6a5e10bc9dfaa1a8b67eac0aaa53f4845d4c3f32acc616ab86bf3efd7210",
+    "elapsed_seconds": 0.06358789996011183,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.793335+00:00",
+    "stage": "import_edges_4800",
+    "cypher": "Batch CREATE; sha256=f5df2983fc4c6fc2bcf1c922a60c5f100d31ac8c1ef96d7ab06b1d09c56b4c93",
+    "elapsed_seconds": 0.04988390003563836,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.889974+00:00",
+    "stage": "import_edges_4850",
+    "cypher": "Batch CREATE; sha256=192024ee048c60db37875f776e18959f30bfd34f62739cf6f636022b6743e554",
+    "elapsed_seconds": 0.0546996999764815,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:50.975020+00:00",
+    "stage": "import_edges_4900",
+    "cypher": "Batch CREATE; sha256=5f2be96bafd6818324fcc137c00becebe67fcf49d8792c0e42179eb88c09219f",
+    "elapsed_seconds": 0.04895920003764331,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.062167+00:00",
+    "stage": "import_edges_4950",
+    "cypher": "Batch CREATE; sha256=461db40946c26ad2c523cca5c3c0d4dfd1d8652d6ba43e630ce1f476be497f39",
+    "elapsed_seconds": 0.0503879000316374,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.149173+00:00",
+    "stage": "import_edges_5000",
+    "cypher": "Batch CREATE; sha256=c263f5cd8856acd060964eee118673a7a5ec0cb9e2e212852f6525978d8e0fc1",
+    "elapsed_seconds": 0.04495360003784299,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.235326+00:00",
+    "stage": "import_edges_5050",
+    "cypher": "Batch CREATE; sha256=43119f5b31047ee800ec632cb9e723baebe79d3597dd9c1e89814405b1c69c54",
+    "elapsed_seconds": 0.048727700021117926,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.328023+00:00",
+    "stage": "import_edges_5100",
+    "cypher": "Batch CREATE; sha256=30b26add4f0a615563ba9f7633b240b16d498210a74cf7eb7549c1f01cb0a657",
+    "elapsed_seconds": 0.05200030002743006,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.420645+00:00",
+    "stage": "import_edges_5150",
+    "cypher": "Batch CREATE; sha256=df010f17eebf45553ae8f80812a7f906bbdc021435044939c0472369ba24a2d3",
+    "elapsed_seconds": 0.051333900017198175,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.505607+00:00",
+    "stage": "import_edges_5200",
+    "cypher": "Batch CREATE; sha256=69c9d7ce4bcc764b47762adedd2c6e3ee3486e16696878622c6e46bcfa2eb919",
+    "elapsed_seconds": 0.04919349995907396,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.592901+00:00",
+    "stage": "import_edges_5250",
+    "cypher": "Batch CREATE; sha256=bd1e3276cae3af3286d775823da5bcb2bc309bb5c7659985eecce5c0981f9be1",
+    "elapsed_seconds": 0.05071870004758239,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.672948+00:00",
+    "stage": "import_edges_5300",
+    "cypher": "Batch CREATE; sha256=2405ee7327eec6b07353ba097779ffabd87b5a3ce52f7474078a9929887da350",
+    "elapsed_seconds": 0.04264499997952953,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.766161+00:00",
+    "stage": "import_edges_5350",
+    "cypher": "Batch CREATE; sha256=ed394ce5ead48ed5cbf806c995186293c9d9fe97e132ea6ea0e1a77951e0dc02",
+    "elapsed_seconds": 0.048050799989141524,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.857219+00:00",
+    "stage": "import_edges_5400",
+    "cypher": "Batch CREATE; sha256=4ab7a95a564cfc16c53941df30da4f61c1ca1eee0bdca09ed82b1cfde273a29c",
+    "elapsed_seconds": 0.054711999953724444,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:51.951975+00:00",
+    "stage": "import_edges_5450",
+    "cypher": "Batch CREATE; sha256=133e0c8974c546b5dc26a7e4cb1ad72db836b1aabc4a4717fbd1702dbbdabaed",
+    "elapsed_seconds": 0.05406349996337667,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.082622+00:00",
+    "stage": "import_edges_5500",
+    "cypher": "Batch CREATE; sha256=26c7da0d239113b1d20c69901cc939bc02b3adafc836de889be15ed0a0de074f",
+    "elapsed_seconds": 0.09453559998655692,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.162747+00:00",
+    "stage": "import_edges_5550",
+    "cypher": "Batch CREATE; sha256=76628257d1897737815df1a2af2c6cbfc1ce2e4a9b200f3c3af281134967e416",
+    "elapsed_seconds": 0.04460960003780201,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.277847+00:00",
+    "stage": "import_edges_5600",
+    "cypher": "Batch CREATE; sha256=a342b59035c83d5ac229260bb7ef29b531ff8f079da3d797c221c13d731da1eb",
+    "elapsed_seconds": 0.07626830000663176,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.366506+00:00",
+    "stage": "import_edges_5650",
+    "cypher": "Batch CREATE; sha256=c9ae36f18ffe7496323d2d2919cce7cff37379bd020894184b64c96f39305743",
+    "elapsed_seconds": 0.05235380004160106,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.452422+00:00",
+    "stage": "import_edges_5700",
+    "cypher": "Batch CREATE; sha256=a01d88f05cfe4b23b0f3eae4ec7f1484bcdd0eb6008c4b8534758311f4419c65",
+    "elapsed_seconds": 0.04899939999449998,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.560300+00:00",
+    "stage": "import_edges_5750",
+    "cypher": "Batch CREATE; sha256=550b55101b94d76bcc0c45f27a4b97053fd7233f814602a7020c6e2c5b57872c",
+    "elapsed_seconds": 0.06117730005644262,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.659479+00:00",
+    "stage": "import_edges_5800",
+    "cypher": "Batch CREATE; sha256=cd9c6c583f90ba7927bb75d9593a94b1980e7d87d1d6b6b884ab094069b39fb0",
+    "elapsed_seconds": 0.056449799973051995,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.769604+00:00",
+    "stage": "import_edges_5850",
+    "cypher": "Batch CREATE; sha256=48e7170bbe31d93a228365f6853142d5ac7131e1fe33bd09100dd03858812709",
+    "elapsed_seconds": 0.07017740001901984,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.860516+00:00",
+    "stage": "import_edges_5900",
+    "cypher": "Batch CREATE; sha256=53ae8b9dbcc9fa60d245055ee90e4a835bcaefeeee233194485af5115107ff0f",
+    "elapsed_seconds": 0.05515019997255877,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:52.968102+00:00",
+    "stage": "import_edges_5950",
+    "cypher": "Batch CREATE; sha256=8c0ed0f087be0a6722119601098a317a17462b3527cb1e4ec3e8a88278bf3b9d",
+    "elapsed_seconds": 0.07089400000404567,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.061605+00:00",
+    "stage": "import_edges_6000",
+    "cypher": "Batch CREATE; sha256=04c8bd5799dc349ac95659fe4418891725fc5bab57547876e7b99e873f1d3a13",
+    "elapsed_seconds": 0.05367269995622337,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.175065+00:00",
+    "stage": "import_edges_6050",
+    "cypher": "Batch CREATE; sha256=b28a287975995df69ae6e899eb6fe687ef5a63c149fff5487fcb836f08243beb",
+    "elapsed_seconds": 0.07623360003344715,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.269133+00:00",
+    "stage": "import_edges_6100",
+    "cypher": "Batch CREATE; sha256=de28f515db08315e6a046106576b2fdb29d92f18f61a9c2026661341f3213649",
+    "elapsed_seconds": 0.0532412999891676,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.365231+00:00",
+    "stage": "import_edges_6150",
+    "cypher": "Batch CREATE; sha256=76d75ca9b7b26c800783646b9d76af7d05b64c9b2d46933352b484806bd84a67",
+    "elapsed_seconds": 0.051266000024043024,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.465728+00:00",
+    "stage": "import_edges_6200",
+    "cypher": "Batch CREATE; sha256=c4fa8909ab2fa382b4f83112ff440c6c08df8f1e33fe4c72b8277f05fc2ad4e6",
+    "elapsed_seconds": 0.05218959995545447,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.553342+00:00",
+    "stage": "import_edges_6250",
+    "cypher": "Batch CREATE; sha256=25264f6711b3afe8a9a424e88fab2869f69cf53ad30bc81dbc5ce60db80a5cfc",
+    "elapsed_seconds": 0.043788000009953976,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.733617+00:00",
+    "stage": "import_edges_6300",
+    "cypher": "Batch CREATE; sha256=59907b7c879790b5f13395c8c535e1c219a16c6791f3160a5678bbafbe82b0ab",
+    "elapsed_seconds": 0.13710079999873415,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.825609+00:00",
+    "stage": "import_edges_6350",
+    "cypher": "Batch CREATE; sha256=8635135dc8488982c465c01ad4e8d4c45977b2b65f8b828a93903708f302e4bc",
+    "elapsed_seconds": 0.04622439999366179,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:53.924996+00:00",
+    "stage": "import_edges_6400",
+    "cypher": "Batch CREATE; sha256=d7496310edebae2441e2bc7f656fe42061fc7aea79d0025cef26ed9e38933b5b",
+    "elapsed_seconds": 0.04999229998793453,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.025214+00:00",
+    "stage": "import_edges_6450",
+    "cypher": "Batch CREATE; sha256=016ae79028ef3b3a23fc37b99270e77ed9e6d362d3a9e80b258dd06c0282c723",
+    "elapsed_seconds": 0.058939200011081994,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.121987+00:00",
+    "stage": "import_edges_6500",
+    "cypher": "Batch CREATE; sha256=bd4e735d7662d643bbe50db4289cbb8efdda335cac4551080406fbb6aa2a46e4",
+    "elapsed_seconds": 0.047022400016430765,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.226379+00:00",
+    "stage": "import_edges_6550",
+    "cypher": "Batch CREATE; sha256=3986bd45de4ed6c11ed8dcb72622c5c6987c205b16d280575eacc7a762152cf9",
+    "elapsed_seconds": 0.04724670003633946,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.322993+00:00",
+    "stage": "import_edges_6600",
+    "cypher": "Batch CREATE; sha256=73efe6e1329e6e556c200e443c1325154a1a77fab026441a223b3252eaec478c",
+    "elapsed_seconds": 0.0532416999922134,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.417412+00:00",
+    "stage": "import_edges_6650",
+    "cypher": "Batch CREATE; sha256=4b93bbdc78b6b478617481aad2d849dc9de2d5f8736240b047a9c726e2f74dc8",
+    "elapsed_seconds": 0.05360460001975298,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.518170+00:00",
+    "stage": "import_edges_6700",
+    "cypher": "Batch CREATE; sha256=10c5380b189a2f3a49d0073fd0442ffce1837c03dd56fa6ce8ffb1eaccb4effd",
+    "elapsed_seconds": 0.04722639999818057,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.616111+00:00",
+    "stage": "import_edges_6750",
+    "cypher": "Batch CREATE; sha256=973c0fc179ff7ce051e51915b12cf40c0b46d615c19c51e6040ff66e30cbbb10",
+    "elapsed_seconds": 0.05188630003249273,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.720191+00:00",
+    "stage": "import_edges_6800",
+    "cypher": "Batch CREATE; sha256=cda489b23f4997f2e19df7f7803d7aef4e46419e0bcd65bb7c269c6b5d53af00",
+    "elapsed_seconds": 0.04779500002041459,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.824209+00:00",
+    "stage": "import_edges_6850",
+    "cypher": "Batch CREATE; sha256=eee8b6616c59adda5d1f7a621e225b43d7decac305f02c10a2f018843e3727f4",
+    "elapsed_seconds": 0.05924930004402995,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:54.916341+00:00",
+    "stage": "import_edges_6900",
+    "cypher": "Batch CREATE; sha256=d1a6c025726bbe51e4db7b656a450eafb0e09675bbfb0ace981a6679d4c0e695",
+    "elapsed_seconds": 0.04825170000549406,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.022617+00:00",
+    "stage": "import_edges_6950",
+    "cypher": "Batch CREATE; sha256=8d40127151fd4aa674e2a610c4c9a00c37dfbf8d9dd4c56f9170a407ebb4cf95",
+    "elapsed_seconds": 0.051907500019297004,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.113979+00:00",
+    "stage": "import_edges_7000",
+    "cypher": "Batch CREATE; sha256=7f803b47c240c8c37f7cba8664722f659f63e155ef5e2f9134818e58fdde4ae9",
+    "elapsed_seconds": 0.04917280003428459,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.217391+00:00",
+    "stage": "import_edges_7050",
+    "cypher": "Batch CREATE; sha256=c5fd1f7f680c528b10fc41562cfd99ee994fe1ff26c8146cd6611ad06c0c685b",
+    "elapsed_seconds": 0.04988059995230287,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.322269+00:00",
+    "stage": "import_edges_7100",
+    "cypher": "Batch CREATE; sha256=3775ba5bdc48c7794245b3defc5ac6ae365b15f66a7a7892603817146be13215",
+    "elapsed_seconds": 0.04982059996109456,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.417301+00:00",
+    "stage": "import_edges_7150",
+    "cypher": "Batch CREATE; sha256=039411dc6125cf7ef63de8925e1b8e3513d74eee89e9ea4f5277dbe482900160",
+    "elapsed_seconds": 0.04527450003661215,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.520591+00:00",
+    "stage": "import_edges_7200",
+    "cypher": "Batch CREATE; sha256=8db8e32bdf21d43dc256fceb44be3c9097d86176a863ec9b0d13618e939302e8",
+    "elapsed_seconds": 0.04401559999678284,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.616008+00:00",
+    "stage": "import_edges_7250",
+    "cypher": "Batch CREATE; sha256=f5524cc3a83b358967c2f790d66eb858db745257a3fd1683e60d9869c8aa9e6e",
+    "elapsed_seconds": 0.05198620003648102,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.730894+00:00",
+    "stage": "import_edges_7300",
+    "cypher": "Batch CREATE; sha256=f0e4328c08fab3cb59a20bd706d50f74a57ce96e0d89faaec3c09aa4465ad98c",
+    "elapsed_seconds": 0.06987130001652986,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.831435+00:00",
+    "stage": "import_edges_7350",
+    "cypher": "Batch CREATE; sha256=cb6f5a32c6c3aeef4c6379b89d37c853a553f92f7b9cb69f017b72ea8a312268",
+    "elapsed_seconds": 0.052692700002808124,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:55.933851+00:00",
+    "stage": "import_edges_7400",
+    "cypher": "Batch CREATE; sha256=6a2078b05148b700a9d6d80b86a9b0464100e7b1d7a9583d81757c5e887fcf3b",
+    "elapsed_seconds": 0.05713180004386231,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.032836+00:00",
+    "stage": "import_edges_7450",
+    "cypher": "Batch CREATE; sha256=2d65161f282cdd3f5b3667116647d81c599e24ee65038cb7f23affad64a70ebc",
+    "elapsed_seconds": 0.049644699960481375,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.146421+00:00",
+    "stage": "import_edges_7500",
+    "cypher": "Batch CREATE; sha256=8a470440e2db1d9b64ca04e4ed718e474b3e327ad8b224be2b5c3a27603fd182",
+    "elapsed_seconds": 0.05389150005066767,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.256964+00:00",
+    "stage": "import_edges_7550",
+    "cypher": "Batch CREATE; sha256=ece7cdfc4b1cfcf4faf25e15fa3485949e35be9cc55e6a729fa3aa7aef4652f6",
+    "elapsed_seconds": 0.053381700010504574,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.371840+00:00",
+    "stage": "import_edges_7600",
+    "cypher": "Batch CREATE; sha256=4edefd8f831c2125d0ee602ad8f58eedf17b5fe68d554bfe8657a6e04489ac00",
+    "elapsed_seconds": 0.05964380002114922,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.478022+00:00",
+    "stage": "import_edges_7650",
+    "cypher": "Batch CREATE; sha256=54a1b1bc222fac7621d40a27f88e7b618aa6cbb02673ad0f1a99a33d3e759214",
+    "elapsed_seconds": 0.06025109998881817,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.587689+00:00",
+    "stage": "import_edges_7700",
+    "cypher": "Batch CREATE; sha256=6f35442655b690e0025d7faf1be1ca3e37ce738460f09f3e4d0218818d50da3a",
+    "elapsed_seconds": 0.050200900004711,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.688682+00:00",
+    "stage": "import_edges_7750",
+    "cypher": "Batch CREATE; sha256=d6168c68f66d13f6b1d95682efd6276c3b556f8510b12d7a8e7d71f6c61b7031",
+    "elapsed_seconds": 0.05533439997816458,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.785092+00:00",
+    "stage": "import_edges_7800",
+    "cypher": "Batch CREATE; sha256=b30d0d84bb47e4a2fd902f7d8ba56726d3eede632e233e40d153d6091b1d7cdc",
+    "elapsed_seconds": 0.04857490002177656,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.897105+00:00",
+    "stage": "import_edges_7850",
+    "cypher": "Batch CREATE; sha256=cf44a904b83e0bfb31e565cf999b3b4fe299fbe7678c835718817c398803946e",
+    "elapsed_seconds": 0.047369199979584664,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:56.999468+00:00",
+    "stage": "import_edges_7900",
+    "cypher": "Batch CREATE; sha256=d1af44c415ccb33ce7e2e680bb06dbd6ccf5d6c15c93a2e7c984538802fb18c4",
+    "elapsed_seconds": 0.04958589997841045,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.109365+00:00",
+    "stage": "import_edges_7950",
+    "cypher": "Batch CREATE; sha256=8614d4a1ab055cd29b8c9bdd5df68abd4ba0a1bcbc80d03cc09892c41805ba1f",
+    "elapsed_seconds": 0.05698380002286285,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.225459+00:00",
+    "stage": "import_edges_8000",
+    "cypher": "Batch CREATE; sha256=dfb8e58ee0248e95555ac21928facd79c1d0baa8e46af9bda1ee8748ac33ed58",
+    "elapsed_seconds": 0.05467879999196157,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.391583+00:00",
+    "stage": "import_edges_8050",
+    "cypher": "Batch CREATE; sha256=a57bbb8dc18452224648628276785006f8e7deeb7321bc5d2a565816ec856ade",
+    "elapsed_seconds": 0.09640189999481663,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.498980+00:00",
+    "stage": "import_edges_8100",
+    "cypher": "Batch CREATE; sha256=a92d48229bc65d04d91dfd193f8a68b87bb2ef2d32acc247d92277a9cc3288d9",
+    "elapsed_seconds": 0.063461699988693,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.603497+00:00",
+    "stage": "import_edges_8150",
+    "cypher": "Batch CREATE; sha256=fe9a55170e3c6ab91ce37dbeddaa9b8d29e23465b3bf4105f047bcf87bebed98",
+    "elapsed_seconds": 0.057411300018429756,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.695670+00:00",
+    "stage": "import_edges_8200",
+    "cypher": "Batch CREATE; sha256=159ea377ebea17e17ab6cce1b1be5461cae07ed4c78b087dd2e7ba6348b95c6b",
+    "elapsed_seconds": 0.04492860002210364,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.828671+00:00",
+    "stage": "import_edges_8250",
+    "cypher": "Batch CREATE; sha256=350e3a630332210030d11fa6a5dd3b6045a9a5e65451dcbcaf4167f6c6a6ba36",
+    "elapsed_seconds": 0.08133180002914742,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:57.927569+00:00",
+    "stage": "import_edges_8300",
+    "cypher": "Batch CREATE; sha256=afa9d1dede1f838cc768bc9501923a80e961869c1fda739e3f7903ddc97d7016",
+    "elapsed_seconds": 0.05135999998310581,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.031059+00:00",
+    "stage": "import_edges_8350",
+    "cypher": "Batch CREATE; sha256=d6645d05ca23471bf6b85760b20748ed3236e28ecef1c881f5425eb5f85a1e08",
+    "elapsed_seconds": 0.05140619998564944,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.132564+00:00",
+    "stage": "import_edges_8400",
+    "cypher": "Batch CREATE; sha256=e13a0c02815e7d0fcdc88dbf9a10dd6270b03d1bc6fee61963fe29c91ec68462",
+    "elapsed_seconds": 0.0515424000332132,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.241184+00:00",
+    "stage": "import_edges_8450",
+    "cypher": "Batch CREATE; sha256=7edfe3f8c7cdd34c8f46d618388f77f2c397087ee06c94ff28d1c19b64bdeb5b",
+    "elapsed_seconds": 0.05019839998567477,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.340683+00:00",
+    "stage": "import_edges_8500",
+    "cypher": "Batch CREATE; sha256=3c35aae06e808a6b5886b463880a731079b12787c5e856e8c348a6042482e36c",
+    "elapsed_seconds": 0.04468669998459518,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.451200+00:00",
+    "stage": "import_edges_8550",
+    "cypher": "Batch CREATE; sha256=cfaa6ced25d9443badc9698a946b28020f5a4caafd849b2a89b6fbc5bb63d36d",
+    "elapsed_seconds": 0.05352420004783198,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.550148+00:00",
+    "stage": "import_edges_8600",
+    "cypher": "Batch CREATE; sha256=70206d4aabf4405c0f7dba622c30adb79615d488261c0a3354d99f69000fc48d",
+    "elapsed_seconds": 0.04563390003750101,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.671640+00:00",
+    "stage": "import_edges_8650",
+    "cypher": "Batch CREATE; sha256=5faffae9dfec28c5d53f3b732b326490c399f4171d71d68f0aab6e9ee83c5225",
+    "elapsed_seconds": 0.048490399960428476,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.782011+00:00",
+    "stage": "import_edges_8700",
+    "cypher": "Batch CREATE; sha256=942497d2e91877e73e93e394a3f50a33a1235549efdd69cee39da9282482ec25",
+    "elapsed_seconds": 0.04958890000125393,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.886112+00:00",
+    "stage": "import_edges_8750",
+    "cypher": "Batch CREATE; sha256=0bf8d32f0a43935b2cba112358748329f26dbb49ad230a61d7ba8a43e1d20099",
+    "elapsed_seconds": 0.04492100002244115,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:58.983050+00:00",
+    "stage": "import_edges_8800",
+    "cypher": "Batch CREATE; sha256=ca44087ec1065e3114ff044a3d3c6e306546c6a63ac6bfa524d0edffa2012f50",
+    "elapsed_seconds": 0.04893040005117655,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.082326+00:00",
+    "stage": "import_edges_8850",
+    "cypher": "Batch CREATE; sha256=6cc5f58639825de14f755b4a915cb5418070af5deaf7d4187be9dca90045f2df",
+    "elapsed_seconds": 0.0461047999560833,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.190311+00:00",
+    "stage": "import_edges_8900",
+    "cypher": "Batch CREATE; sha256=b6be201bfebf54e84c16e40f7602d88b3f8ba08e642f73344809927f9a640b46",
+    "elapsed_seconds": 0.04451640002662316,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.281782+00:00",
+    "stage": "import_edges_8950",
+    "cypher": "Batch CREATE; sha256=c9ef950976e5ede3a0731e81f86a50c6a549c1fdf9c572cfd3fea6522a9a132c",
+    "elapsed_seconds": 0.04543480003485456,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.374386+00:00",
+    "stage": "import_edges_9000",
+    "cypher": "Batch CREATE; sha256=604f1e3286ec1e6b1009604667667423b9353e8e5c0b9614115aad2d66d6d59a",
+    "elapsed_seconds": 0.043573300004936755,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.469980+00:00",
+    "stage": "import_edges_9050",
+    "cypher": "Batch CREATE; sha256=3c777c3cef2e16c40b4b2871d0a1c005e2dae3ec6cf9c4818cd6e0af50d3dfbe",
+    "elapsed_seconds": 0.04533300001639873,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.567307+00:00",
+    "stage": "import_edges_9100",
+    "cypher": "Batch CREATE; sha256=86e224e257f0dd5def3f6bd8b021388f83d25bb70a6e7a563d4e34dafffd8932",
+    "elapsed_seconds": 0.04590040002949536,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.656936+00:00",
+    "stage": "import_edges_9150",
+    "cypher": "Batch CREATE; sha256=a0f7a4d154c65cf6c6ba307bc12768fbf52a692d660feaefc4580c5b0a900d2e",
+    "elapsed_seconds": 0.04413679998833686,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.755475+00:00",
+    "stage": "import_edges_9200",
+    "cypher": "Batch CREATE; sha256=53e4b00214cb53d041288c0a3e0d2e697935d523dce0eb3f504c8e7aa4e6a1c1",
+    "elapsed_seconds": 0.0448525000247173,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.868058+00:00",
+    "stage": "import_edges_9250",
+    "cypher": "Batch CREATE; sha256=ba40d1f4fef05ff0ae9c44363a26199f9c08978ce0a6949f268c0dc027a78b4f",
+    "elapsed_seconds": 0.06104250001953915,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:21:59.974375+00:00",
+    "stage": "import_edges_9300",
+    "cypher": "Batch CREATE; sha256=a857c31f3adf281f8a71b6d5c11bbd3cb11afd8b6b27933a7d29b78033668591",
+    "elapsed_seconds": 0.04433280002558604,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.078790+00:00",
+    "stage": "import_edges_9350",
+    "cypher": "Batch CREATE; sha256=4254534ec890f5f07a7479ba586d4547bae15f18487b06548cd6fb0d671a0f5d",
+    "elapsed_seconds": 0.05402400001185015,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.170924+00:00",
+    "stage": "import_edges_9400",
+    "cypher": "Batch CREATE; sha256=80f20375ae9e73a070938f8238b9adfc2afd54f6b0a69b4933251fb043c7df4d",
+    "elapsed_seconds": 0.04527679999591783,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.274260+00:00",
+    "stage": "import_edges_9450",
+    "cypher": "Batch CREATE; sha256=1628f19bf6bc1e9001dfe791af8ed4e65a1efcf29cb49be615901efb465c3bfe",
+    "elapsed_seconds": 0.05422539997380227,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.365086+00:00",
+    "stage": "import_edges_9500",
+    "cypher": "Batch CREATE; sha256=fbc523b2d00249174b4decd977996e9ca6c094f35fa848ec8d820e29d6751ef5",
+    "elapsed_seconds": 0.04487670003436506,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.487341+00:00",
+    "stage": "import_edges_9550",
+    "cypher": "Batch CREATE; sha256=9fb71133f142eb7f92729b5b6b606e51f5543d0c4f088410542bbfceda580a1d",
+    "elapsed_seconds": 0.06169669999508187,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.597844+00:00",
+    "stage": "import_edges_9600",
+    "cypher": "Batch CREATE; sha256=5cff18bae15f286426cde3f0520dff1b607b770056294373af9fc4bca37f4583",
+    "elapsed_seconds": 0.0506407999782823,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.699668+00:00",
+    "stage": "import_edges_9650",
+    "cypher": "Batch CREATE; sha256=cd7b123e809663d86ea2934f66f8e6576fe38f7626e768c4976b2cac6f975b35",
+    "elapsed_seconds": 0.043831199989654124,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.800452+00:00",
+    "stage": "import_edges_9700",
+    "cypher": "Batch CREATE; sha256=ca93238e76fb262a626765036f108f2ce549b67d85da65b6c57cf4316a7edef3",
+    "elapsed_seconds": 0.051181300019379705,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.902167+00:00",
+    "stage": "import_edges_9750",
+    "cypher": "Batch CREATE; sha256=3591daa0ce0ad9f9f09c3820f143db5dd979ce28ed236afb40a49bea9b6f897c",
+    "elapsed_seconds": 0.04674639995209873,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:00.995479+00:00",
+    "stage": "import_edges_9800",
+    "cypher": "Batch CREATE; sha256=b786be9fc876e053509ca4628e1eeb7cebdaebadf4395c94d7f684a43511c03c",
+    "elapsed_seconds": 0.04370689997449517,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.096189+00:00",
+    "stage": "import_edges_9850",
+    "cypher": "Batch CREATE; sha256=1529fb9832e387fd0a1a76e9675cc323585c0bde68b32ecb302092b966cb7c51",
+    "elapsed_seconds": 0.043851900030858815,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.215723+00:00",
+    "stage": "import_edges_9900",
+    "cypher": "Batch CREATE; sha256=49546c245741f32ebf880c5aa256bc93e926d8b2282a7aaf8d9445470e0e3b04",
+    "elapsed_seconds": 0.05788760003633797,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.323765+00:00",
+    "stage": "import_edges_9950",
+    "cypher": "Batch CREATE; sha256=43cb211eec104b62d2fcf74d4611eb563e6a1a983c8491dfbbaf68cf8a15b51e",
+    "elapsed_seconds": 0.047436000022571534,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.426935+00:00",
+    "stage": "import_edges_10000",
+    "cypher": "Batch CREATE; sha256=467777a05d8fa265f4ede9bd948234f552ddd28e9cfeb5e3402d1aaa129709d1",
+    "elapsed_seconds": 0.04362099996069446,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.534017+00:00",
+    "stage": "import_edges_10050",
+    "cypher": "Batch CREATE; sha256=f1481257a7ca7cb9df507b2a2d804ac8aa1a5fc9be6db02156c0ea3749f3979a",
+    "elapsed_seconds": 0.04679019999457523,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.661667+00:00",
+    "stage": "import_edges_10100",
+    "cypher": "Batch CREATE; sha256=66b9e8f67518da121de8ceb369d5a021e1ea7fd99b1c608ba1a6fc44307e9aa8",
+    "elapsed_seconds": 0.06046830001287162,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.773852+00:00",
+    "stage": "import_edges_10150",
+    "cypher": "Batch CREATE; sha256=3d78d2216c7e7be99e26c1d62580d7efeefbd1f8d724a4a419d0afd75e70e354",
+    "elapsed_seconds": 0.04454890004126355,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:01.883380+00:00",
+    "stage": "import_edges_10200",
+    "cypher": "Batch CREATE; sha256=eec2286eb37ee2b1270d880950c9e6d868b8509d0432cbb95208e03581a8fc32",
+    "elapsed_seconds": 0.05856620002305135,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.030960+00:00",
+    "stage": "import_edges_10250",
+    "cypher": "Batch CREATE; sha256=aac8ba543f71cb25f053f0488b3dee0c8e3dbe94efe76573012d1f4642b5c4e6",
+    "elapsed_seconds": 0.08832360000815243,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.147385+00:00",
+    "stage": "import_edges_10300",
+    "cypher": "Batch CREATE; sha256=0b72c50e9a5c8712a45cbb8f4a387f750ab0f4c5f8989376703939f0f25d09a7",
+    "elapsed_seconds": 0.05437310005072504,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.278437+00:00",
+    "stage": "import_edges_10350",
+    "cypher": "Batch CREATE; sha256=71b24ba3b70c4608daf8463ce08ac8dada8d3fce7f175dcd63122bf48c36195c",
+    "elapsed_seconds": 0.057645699998829514,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.430573+00:00",
+    "stage": "import_edges_10400",
+    "cypher": "Batch CREATE; sha256=e56f99d8ac576a4dea049aaa4744c05a210c07eb3eab0bc1e662aad3be857ef3",
+    "elapsed_seconds": 0.09326190000865608,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.547322+00:00",
+    "stage": "import_edges_10450",
+    "cypher": "Batch CREATE; sha256=b7e9ffcbbab4dec818a4f9fc9383fd01c4b3eb6f6219f23806eeec613a706bd8",
+    "elapsed_seconds": 0.05965710000600666,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.652196+00:00",
+    "stage": "import_edges_10500",
+    "cypher": "Batch CREATE; sha256=569964250b86c508efc60c66fb86c95d0041ae8ec0c16f2215e2753304cc4b68",
+    "elapsed_seconds": 0.053454100037924945,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.807182+00:00",
+    "stage": "import_edges_10550",
+    "cypher": "Batch CREATE; sha256=ee5d9851693aa8efb272e3f9bf38b2b6a398b866b3068fe6e8778d8131db78a5",
+    "elapsed_seconds": 0.09851829998660833,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:02.910833+00:00",
+    "stage": "import_edges_10600",
+    "cypher": "Batch CREATE; sha256=79bbe9c8d7ce7701ec3c0426584ae102d526f47f80491e0d243eda81c56be77c",
+    "elapsed_seconds": 0.04869109997525811,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.032176+00:00",
+    "stage": "import_edges_10650",
+    "cypher": "Batch CREATE; sha256=78d1a2a833a9934ab3e8335e2ae856397e0b0aa8b8cd6cc5d45007fd52bf98b2",
+    "elapsed_seconds": 0.06470570003148168,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.127967+00:00",
+    "stage": "import_edges_10700",
+    "cypher": "Batch CREATE; sha256=3af469905b76122df57c4543baa3a0f37975eeefde6f3ab7f457e64e0a675d68",
+    "elapsed_seconds": 0.045903799997176975,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.246186+00:00",
+    "stage": "import_edges_10750",
+    "cypher": "Batch CREATE; sha256=f598a3aa6eeec1d09ff26fb4824a4638080863fc479052debdb11771f038f90d",
+    "elapsed_seconds": 0.0634493000106886,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.353234+00:00",
+    "stage": "import_edges_10800",
+    "cypher": "Batch CREATE; sha256=a0be273618b097e134b098768cb5dcb6275c5d20b2f5ebcb2c18d9f0e76b29be",
+    "elapsed_seconds": 0.047075800015591085,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.451586+00:00",
+    "stage": "import_edges_10850",
+    "cypher": "Batch CREATE; sha256=325267452e609a54fa188d420574c5df2e6a67d78be298f0cdf82aeac8645696",
+    "elapsed_seconds": 0.04515030002221465,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.560194+00:00",
+    "stage": "import_edges_10900",
+    "cypher": "Batch CREATE; sha256=29552d234e19d95ca04a6059648b8fb8b8661057e8886c01781b7060e7e1c745",
+    "elapsed_seconds": 0.046126100001856685,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.684155+00:00",
+    "stage": "import_edges_10950",
+    "cypher": "Batch CREATE; sha256=9575cafcabc5a47a49a13973dbfe6062e4aa478d56dedc06a0970d7015e855d4",
+    "elapsed_seconds": 0.059727299958467484,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.786904+00:00",
+    "stage": "import_edges_11000",
+    "cypher": "Batch CREATE; sha256=c5db4bb890f86979ca4d383f4b43231ce98c1299c20751bc575f6b8cbebd91a3",
+    "elapsed_seconds": 0.047183800023049116,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.894065+00:00",
+    "stage": "import_edges_11050",
+    "cypher": "Batch CREATE; sha256=a0e32f5fbdc43f3ac07f01fc48ca833770c30396d12fb0724d72b2bbce48684e",
+    "elapsed_seconds": 0.05313309998018667,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:03.995976+00:00",
+    "stage": "import_edges_11100",
+    "cypher": "Batch CREATE; sha256=166f76d81778e465e391c0a53dca7a6bbe0fca820a4b9ed2b3d237c96cf626bd",
+    "elapsed_seconds": 0.04424499999731779,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.093981+00:00",
+    "stage": "import_edges_11150",
+    "cypher": "Batch CREATE; sha256=d4453f1ebe622391ec1713754af48eb5cd7b09f886cf2424ead8ed40b525e1cb",
+    "elapsed_seconds": 0.043629299965687096,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.195178+00:00",
+    "stage": "import_edges_11200",
+    "cypher": "Batch CREATE; sha256=de82e7583c93e07e10a71085b98731026235b5143c598298ac88b85429dffa39",
+    "elapsed_seconds": 0.043710699945222586,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.300205+00:00",
+    "stage": "import_edges_11250",
+    "cypher": "Batch CREATE; sha256=f46271247eb07f4a8fc076a557a15b84f168b392ffe0c0250dceb22d6ac250fb",
+    "elapsed_seconds": 0.04426019999664277,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.398180+00:00",
+    "stage": "import_edges_11300",
+    "cypher": "Batch CREATE; sha256=1bd6c90e8772fb9baa9003b86d917b6a750081d33989c202563f80b7c0ef5de7",
+    "elapsed_seconds": 0.045747999974992126,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.495649+00:00",
+    "stage": "import_edges_11350",
+    "cypher": "Batch CREATE; sha256=7686279f1011b373048e3765e2fdb6b1a0de638653d40c40eb4b4413c1b3186d",
+    "elapsed_seconds": 0.0441560999606736,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.603996+00:00",
+    "stage": "import_edges_11400",
+    "cypher": "Batch CREATE; sha256=2e24b5d29a6900bd8361509eda84cdddf9339fcf4d12b0b005fc10de20f6bb8a",
+    "elapsed_seconds": 0.04561849997844547,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.705540+00:00",
+    "stage": "import_edges_11450",
+    "cypher": "Batch CREATE; sha256=1692f93386c0d568cbf48c6dd5bffc4736e1a8a7ed22624460e842609f580b00",
+    "elapsed_seconds": 0.04678019997663796,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.810151+00:00",
+    "stage": "import_edges_11500",
+    "cypher": "Batch CREATE; sha256=cf00d01662ba18a04cc764fab1faa72e9a58c93f37812ec3b7a6ccad03303968",
+    "elapsed_seconds": 0.04437889996916056,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:04.907396+00:00",
+    "stage": "import_edges_11550",
+    "cypher": "Batch CREATE; sha256=2318bef4366ac2897040855e3e736b8a749467f85d8f0b2757ccb20e8ac663d0",
+    "elapsed_seconds": 0.044792700035031885,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.012755+00:00",
+    "stage": "import_edges_11600",
+    "cypher": "Batch CREATE; sha256=87168be0263cfd186966ed614716f6c6a914e557fa28981b6ee093b2ac4c3948",
+    "elapsed_seconds": 0.04431590001331642,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.120390+00:00",
+    "stage": "import_edges_11650",
+    "cypher": "Batch CREATE; sha256=92d654cb20a7bd63e2ac09a508e1008c168718b92f5035022b8c84a4223e2477",
+    "elapsed_seconds": 0.05245020001893863,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.220916+00:00",
+    "stage": "import_edges_11700",
+    "cypher": "Batch CREATE; sha256=55bc532935babdbd940f9cc9cfa539fe37413a7b143d9b77e1e3b0c2eb92f0e3",
+    "elapsed_seconds": 0.04382979997899383,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.320337+00:00",
+    "stage": "import_edges_11750",
+    "cypher": "Batch CREATE; sha256=6e6ad90b9efc96a970b9a39d93b2a41e61a1140d1d787d0f154b1ed9a1295f60",
+    "elapsed_seconds": 0.04682029999094084,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.421827+00:00",
+    "stage": "import_edges_11800",
+    "cypher": "Batch CREATE; sha256=fb0656c5679878cb630915c02343e17cd2d60083d53cd3dacfe2499727054f7c",
+    "elapsed_seconds": 0.04710590001195669,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.532361+00:00",
+    "stage": "import_edges_11850",
+    "cypher": "Batch CREATE; sha256=659ec8dbc2d80c6bccfd91e7abbc33bed79ef8b17abef0e7b146856b21178876",
+    "elapsed_seconds": 0.0484089000383392,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.670402+00:00",
+    "stage": "import_edges_11900",
+    "cypher": "Batch CREATE; sha256=cef719bad2571e6b60a70182e93c373774eb9f38ac271a05fc543c8a16770e5e",
+    "elapsed_seconds": 0.06241720000980422,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.832574+00:00",
+    "stage": "import_edges_11950",
+    "cypher": "Batch CREATE; sha256=71e12fd294de95cade4cd909fd6247dc9f0f28cc25686943527b6b8bca5890c4",
+    "elapsed_seconds": 0.103275700006634,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:05.958954+00:00",
+    "stage": "import_edges_12000",
+    "cypher": "Batch CREATE; sha256=886d6be9c6fef1ae1e7e043bed9ca7620efb7b9663adfdc6e713a0932194b84b",
+    "elapsed_seconds": 0.051070099987555295,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.145685+00:00",
+    "stage": "import_edges_12050",
+    "cypher": "Batch CREATE; sha256=96b9483d70788868386118f0e837902cf52899c2d4441a63b8f36ba731ef1fe8",
+    "elapsed_seconds": 0.12380329996813089,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.291881+00:00",
+    "stage": "import_edges_12100",
+    "cypher": "Batch CREATE; sha256=9c156268b2387ae43a0996b97091d064857849d89f76f5c5a69490e537fc757a",
+    "elapsed_seconds": 0.0827041000011377,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.410879+00:00",
+    "stage": "import_edges_12150",
+    "cypher": "Batch CREATE; sha256=2c18a33e487a025958abd9e2125264672d79b748c94ec518c0fa25fcd4fa0677",
+    "elapsed_seconds": 0.059103300038259476,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.512811+00:00",
+    "stage": "import_edges_12200",
+    "cypher": "Batch CREATE; sha256=36d248d878114e941801db7aeadee77d8b87c6ea58a5cfe0858aef67b018036f",
+    "elapsed_seconds": 0.04488699999637902,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.622252+00:00",
+    "stage": "import_edges_12250",
+    "cypher": "Batch CREATE; sha256=d8e88f1f867bd1a5bc463c5a2f457de715dc0649285a10c629aeab7c754c32a8",
+    "elapsed_seconds": 0.04653689998667687,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.722446+00:00",
+    "stage": "import_edges_12300",
+    "cypher": "Batch CREATE; sha256=5551f95352606b08ca05f507f19ffde43e25c359e5bc050592dd44ac4edd6cf4",
+    "elapsed_seconds": 0.043269700021483004,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.827204+00:00",
+    "stage": "import_edges_12350",
+    "cypher": "Batch CREATE; sha256=b63393d828a4b9a17bbd3c5625a9ba94701e6819434ced87fc97d728997cf29e",
+    "elapsed_seconds": 0.04381120001198724,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:06.943503+00:00",
+    "stage": "import_edges_12400",
+    "cypher": "Batch CREATE; sha256=ffc33d70eaed15769eadf7c48376b527f88eae86fa7f94abd46f1b90b2ffa42e",
+    "elapsed_seconds": 0.05393240001285449,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.049496+00:00",
+    "stage": "import_edges_12450",
+    "cypher": "Batch CREATE; sha256=1bcbfecdcf7f5c6dc6c032343f39a9e756f458eb5d3b41e572fa36962a3be686",
+    "elapsed_seconds": 0.04636189999291673,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.167301+00:00",
+    "stage": "import_edges_12500",
+    "cypher": "Batch CREATE; sha256=c27e2916b69bc903924d3d589eff51686a6e377474181afd349a2822b7c0bf88",
+    "elapsed_seconds": 0.04565540002658963,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.284735+00:00",
+    "stage": "import_edges_12550",
+    "cypher": "Batch CREATE; sha256=b17b0a113fbbf927abd5e93d231a2b40be5e2d233da194d265e67affe6bd2e5e",
+    "elapsed_seconds": 0.043058999988716096,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.391811+00:00",
+    "stage": "import_edges_12600",
+    "cypher": "Batch CREATE; sha256=db55c173fb61bd09a3b37f6f15c7b7aa9accd3a6387eaa07d4d92889ef827b1c",
+    "elapsed_seconds": 0.04501729999901727,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.494405+00:00",
+    "stage": "import_edges_12650",
+    "cypher": "Batch CREATE; sha256=cc7fedf89509f6ab8b14a144d6b3a6ee534b44a4c821675d9b437d5efe5bd1f4",
+    "elapsed_seconds": 0.04578000004403293,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.599710+00:00",
+    "stage": "import_edges_12700",
+    "cypher": "Batch CREATE; sha256=ffbf7b833108f55dea091e61e88a7a7c28f730e75a781e86c99e4671f41e2d96",
+    "elapsed_seconds": 0.04546039999695495,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.730719+00:00",
+    "stage": "import_edges_12750",
+    "cypher": "Batch CREATE; sha256=dc8081c4afc2bbd2dae9dcfc75718993202a826957fef16ea00599ef395b36ab",
+    "elapsed_seconds": 0.0707840999821201,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.835351+00:00",
+    "stage": "import_edges_12800",
+    "cypher": "Batch CREATE; sha256=206e0ab3db1cbff419ed9b3a9aadd6276d18747b1f4693f0b442a957dfca4da7",
+    "elapsed_seconds": 0.04474719997961074,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:07.944266+00:00",
+    "stage": "import_edges_12850",
+    "cypher": "Batch CREATE; sha256=4ec5b5336982bb535e3203661c187c868825a1fc69dc4ddfa65af2c8c9bf57cb",
+    "elapsed_seconds": 0.04792250000173226,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.057027+00:00",
+    "stage": "import_edges_12900",
+    "cypher": "Batch CREATE; sha256=57f2413577abf7c9d1d35ee3f6042d94c59c1631061f7d5985b48b147beff47c",
+    "elapsed_seconds": 0.04580960003659129,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.174323+00:00",
+    "stage": "import_edges_12950",
+    "cypher": "Batch CREATE; sha256=23be3760105c0e3e610172cbf91c4810641493437ebdd9b54ab9ab2cfaea609c",
+    "elapsed_seconds": 0.052631800004746765,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.296407+00:00",
+    "stage": "import_edges_13000",
+    "cypher": "Batch CREATE; sha256=6d381a9ecf0f485d2b359becbfae1f1b11e458a72ecd8536a3180acde3e6d6a7",
+    "elapsed_seconds": 0.04683330003172159,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.407070+00:00",
+    "stage": "import_edges_13050",
+    "cypher": "Batch CREATE; sha256=b759c14a1025970ceed67b9088ff5b34466aac8661bf17cb7bcf0af8c4b8ae2f",
+    "elapsed_seconds": 0.04445230000419542,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.547216+00:00",
+    "stage": "import_edges_13100",
+    "cypher": "Batch CREATE; sha256=aa09c4082aff485dc3927cc9451e2f994d94f25d6c04af1abd1bde2c75759908",
+    "elapsed_seconds": 0.048063699970953166,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.659547+00:00",
+    "stage": "import_edges_13150",
+    "cypher": "Batch CREATE; sha256=8359719fffde6e354e36487460365966392a975c08276d25b429c87ab6dcc313",
+    "elapsed_seconds": 0.04653140000300482,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.763203+00:00",
+    "stage": "import_edges_13200",
+    "cypher": "Batch CREATE; sha256=38184ad7551459e71cdfe7bd23b77062080f36d4a7d58a1ea4c3c6563e0047bc",
+    "elapsed_seconds": 0.050021299975924194,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.882054+00:00",
+    "stage": "import_edges_13250",
+    "cypher": "Batch CREATE; sha256=99993c2b3002a8850adf4203cffb3039578569a0a1b27068182a6788e7849e62",
+    "elapsed_seconds": 0.05623710004147142,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:08.995701+00:00",
+    "stage": "import_edges_13300",
+    "cypher": "Batch CREATE; sha256=27fd8cb2fc7e656b55625637355e56d6140cdd8de3f4b01eaafda9ca2f62309e",
+    "elapsed_seconds": 0.05015549995005131,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:09.116800+00:00",
+    "stage": "import_edges_13350",
+    "cypher": "Batch CREATE; sha256=4f11ba88eef72bc29624d0f8abee714417e5e720bd94f64df8fc554b9f1290de",
+    "elapsed_seconds": 0.04479790001641959,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:09.257233+00:00",
+    "stage": "import_edges_13400",
+    "cypher": "Batch CREATE; sha256=0e9bf43c871d465870103d434fa4365c59af5576af86fd287fe7419a28d30c02",
+    "elapsed_seconds": 0.06237100000726059,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:09.379206+00:00",
+    "stage": "import_edges_13450",
+    "cypher": "Batch CREATE; sha256=6e64f9f8cb603a100078b3a265fbabb53821ee083211b818148b41f1665891d8",
+    "elapsed_seconds": 0.05241910001495853,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:09.494941+00:00",
+    "stage": "import_edges_13500",
+    "cypher": "Batch CREATE; sha256=525e8e760574b85bf77dc2695d043a393c31c18f68e5ebfea054d087f069ecb7",
+    "elapsed_seconds": 0.046517400012817234,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:09.632557+00:00",
+    "stage": "import_edges_13550",
+    "cypher": "Batch CREATE; sha256=0d18dcfd9b1182500976fd0ed8cfe94effdc804d6262bc31eaecc147537babd5",
+    "elapsed_seconds": 0.06486819998826832,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:09.772948+00:00",
+    "stage": "import_edges_13600",
+    "cypher": "Batch CREATE; sha256=7db5407b07763d86bbf5c3fff7f013989e097f18f6c0b1b212aeca1d82baf587",
+    "elapsed_seconds": 0.06494849995942786,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:09.894861+00:00",
+    "stage": "import_edges_13650",
+    "cypher": "Batch CREATE; sha256=c139a315cd992b1fe92730899393c97488ee7cda7e997808571b196828b2d88d",
+    "elapsed_seconds": 0.05771769996499643,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.005484+00:00",
+    "stage": "import_edges_13700",
+    "cypher": "Batch CREATE; sha256=11f754dc4a92932d16ec0cc129083221f7728c04d5d47da27e57b216f268b7a8",
+    "elapsed_seconds": 0.04664129996672273,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.134309+00:00",
+    "stage": "import_edges_13750",
+    "cypher": "Batch CREATE; sha256=05668376c9e0affbfe9e23abfd0cdec75dfcfd3b77ea05d68e34c70da9049c7c",
+    "elapsed_seconds": 0.06372660002671182,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.279801+00:00",
+    "stage": "import_edges_13800",
+    "cypher": "Batch CREATE; sha256=9306774fc37db12a2a464edfe2f1b877642e51209690e14a8dcca43e779bd306",
+    "elapsed_seconds": 0.07150790002197027,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.407555+00:00",
+    "stage": "import_edges_13850",
+    "cypher": "Batch CREATE; sha256=eedcc8a7b198200ea1c054c40eac5355fd70f699b1f970f9dc6d45f8f4867570",
+    "elapsed_seconds": 0.055082299979403615,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.532176+00:00",
+    "stage": "import_edges_13900",
+    "cypher": "Batch CREATE; sha256=7f6d946777002ccc30f5312acc25912d8dcb8be9f06728a9e202abdc33c8e200",
+    "elapsed_seconds": 0.046281399962026626,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.660596+00:00",
+    "stage": "import_edges_13950",
+    "cypher": "Batch CREATE; sha256=a0f70318f0bc30691ef089370d9b954974116f192ada23ac7327d921a6c0050e",
+    "elapsed_seconds": 0.06317889998899773,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.789459+00:00",
+    "stage": "import_edges_14000",
+    "cypher": "Batch CREATE; sha256=3d27e6e999f470462e5e592068528df423451f117f9bb32a140719e59a87c70c",
+    "elapsed_seconds": 0.06884809996699914,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:10.900294+00:00",
+    "stage": "import_edges_14050",
+    "cypher": "Batch CREATE; sha256=376503cd63f870a0672bec3a29e60d6ec65f1a66cb8a1dd5aabd08fb64f75768",
+    "elapsed_seconds": 0.04928300000028685,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.002942+00:00",
+    "stage": "import_edges_14100",
+    "cypher": "Batch CREATE; sha256=f63fe145cd231d075abc741cee7e8a22a90981638cd5b42c3542f9d8e694c2aa",
+    "elapsed_seconds": 0.0426129000261426,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.118283+00:00",
+    "stage": "import_edges_14150",
+    "cypher": "Batch CREATE; sha256=9db26b00a6adf7e9611eda99ef52f1256f5e5f2c0cf04dc89514019fafc08810",
+    "elapsed_seconds": 0.05243979999795556,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.260389+00:00",
+    "stage": "import_edges_14200",
+    "cypher": "Batch CREATE; sha256=d200b0349afa43375bdfd14b0132617ba353f1d30b1337dd3312f7c8ea7a434c",
+    "elapsed_seconds": 0.07649110001511872,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.382316+00:00",
+    "stage": "import_edges_14250",
+    "cypher": "Batch CREATE; sha256=5a56c1b225d804ded9ede83f5209d2d2c56739d9289a135b260d38b280993eb1",
+    "elapsed_seconds": 0.04755529999965802,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.497265+00:00",
+    "stage": "import_edges_14300",
+    "cypher": "Batch CREATE; sha256=44b5d96ace4d3cc7c36574f4d068c56b715f7959b5b42fd45c5aa3e7bca768e0",
+    "elapsed_seconds": 0.0471611000248231,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.609186+00:00",
+    "stage": "import_edges_14350",
+    "cypher": "Batch CREATE; sha256=8fe89bfbb15d94ce14ad8718d0224d1e281f33f796e33fff9f027b5f33af4757",
+    "elapsed_seconds": 0.05012139998143539,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.718895+00:00",
+    "stage": "import_edges_14400",
+    "cypher": "Batch CREATE; sha256=e5a2f4c4f370f59dabdddffe3907c360c46191ac0381b055b27125112292871a",
+    "elapsed_seconds": 0.04684300004737452,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.844564+00:00",
+    "stage": "import_edges_14450",
+    "cypher": "Batch CREATE; sha256=c3aca16774c118d81d2bfbcb89f66d93f054c2b62393b4283c9aa384f91c96bf",
+    "elapsed_seconds": 0.049077499948907644,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:11.957909+00:00",
+    "stage": "import_edges_14500",
+    "cypher": "Batch CREATE; sha256=cc80d8dcdca93c290da29cb3066f4c7fe34d0b27625fa0c28d38c928c437d103",
+    "elapsed_seconds": 0.046727499982807785,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.064035+00:00",
+    "stage": "import_edges_14550",
+    "cypher": "Batch CREATE; sha256=ef4aa0d25d8565b281ba6f98b0258b67160e338fa13665dea51fe1a115ca6052",
+    "elapsed_seconds": 0.04474030004348606,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.182970+00:00",
+    "stage": "import_edges_14600",
+    "cypher": "Batch CREATE; sha256=2805fe9519963430cb9959a3daff2d94acfe6f6a7a0c87eebaa92fe46be1dadd",
+    "elapsed_seconds": 0.04681620001792908,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.285428+00:00",
+    "stage": "import_edges_14650",
+    "cypher": "Batch CREATE; sha256=1acf399ecb7b8ac4c46b0130b3d422ee35ee98e776c58a3fa39d5c0bfaec99b1",
+    "elapsed_seconds": 0.04432500002440065,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.408598+00:00",
+    "stage": "import_edges_14700",
+    "cypher": "Batch CREATE; sha256=7b6ea0041402393b13c49c39e7e613beb9c0e84d301b9eef259e80826e39a056",
+    "elapsed_seconds": 0.045746799965854734,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.523349+00:00",
+    "stage": "import_edges_14750",
+    "cypher": "Batch CREATE; sha256=f9b1b9c4643c84eee0067bd3e7111e9664e94762a1498efcf0e9cd6d89da66b1",
+    "elapsed_seconds": 0.04599960002815351,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.646134+00:00",
+    "stage": "import_edges_14800",
+    "cypher": "Batch CREATE; sha256=7fce81d236b2a118deb66241fee82486c0401955a2fc6b062e29c4bbe507e6fa",
+    "elapsed_seconds": 0.057241100003011525,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.761276+00:00",
+    "stage": "import_edges_14850",
+    "cypher": "Batch CREATE; sha256=97dafe6d6e49e7681400bbc70f8a31bb5bc4ab6033799d95852c460f83ede5db",
+    "elapsed_seconds": 0.0464662000304088,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:12.889306+00:00",
+    "stage": "import_edges_14900",
+    "cypher": "Batch CREATE; sha256=6fd255bccebc2f3bcfefc035ef59364b07d980826fa4e557c6f3a836331f96d9",
+    "elapsed_seconds": 0.045047399995382875,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.005451+00:00",
+    "stage": "import_edges_14950",
+    "cypher": "Batch CREATE; sha256=a0651317a03f2a87c702aec2d916c6b87449dfc3e54714ba7703e777e8e98197",
+    "elapsed_seconds": 0.04572850000113249,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.137270+00:00",
+    "stage": "import_edges_15000",
+    "cypher": "Batch CREATE; sha256=8a4e299137c89f8c1c7d5462e26df8fb9cdd9fd4a4b2663487284a5cfbdadc29",
+    "elapsed_seconds": 0.05079840001417324,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.262538+00:00",
+    "stage": "import_edges_15050",
+    "cypher": "Batch CREATE; sha256=279374b4f81c752aa5d21de3c6c8552faa24421454f6a413fe818c17d7b2b48c",
+    "elapsed_seconds": 0.04751619999296963,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.380552+00:00",
+    "stage": "import_edges_15100",
+    "cypher": "Batch CREATE; sha256=827203d0d319f75c8d9f59d59753093989b855d82124d674b7809f673fb5d163",
+    "elapsed_seconds": 0.05292320001171902,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.519549+00:00",
+    "stage": "import_edges_15150",
+    "cypher": "Batch CREATE; sha256=d19255ef7b394ee30d80f2ea4dbc86543c5f8c8c11a34fb681a86e63550110a0",
+    "elapsed_seconds": 0.07110950001515448,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.640559+00:00",
+    "stage": "import_edges_15200",
+    "cypher": "Batch CREATE; sha256=e49b278273f94c3de7cfd88569574824eede8d300ce1f83f6d6e3064544fc830",
+    "elapsed_seconds": 0.04575059999478981,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.760680+00:00",
+    "stage": "import_edges_15250",
+    "cypher": "Batch CREATE; sha256=2e6481ea6c65015aeb3624d6abdafdbd16cd401bd6e839d1b7978b96548a2a3f",
+    "elapsed_seconds": 0.05283209995832294,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:13.888293+00:00",
+    "stage": "import_edges_15300",
+    "cypher": "Batch CREATE; sha256=aefffc4631018f7b068f1e95ec9688a87e9bd988bdf4b33bcc2c046191d49ca9",
+    "elapsed_seconds": 0.05648480000672862,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.011373+00:00",
+    "stage": "import_edges_15350",
+    "cypher": "Batch CREATE; sha256=4419c4ee2b7da54cb4e4444bec6371d22a93e7a35bb5710c89717f1e45c3fb14",
+    "elapsed_seconds": 0.06092630000784993,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.119374+00:00",
+    "stage": "import_edges_15400",
+    "cypher": "Batch CREATE; sha256=54d34ad780e358435d81d689b970b11d01a1ddc2550a6a9f17a1a7f985b8f718",
+    "elapsed_seconds": 0.04495129996212199,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.251597+00:00",
+    "stage": "import_edges_15450",
+    "cypher": "Batch CREATE; sha256=edbc040d2d32178969005a1887a26aee5e1a4b297ad8c351cf50631937332663",
+    "elapsed_seconds": 0.04690929997013882,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.385161+00:00",
+    "stage": "import_edges_15500",
+    "cypher": "Batch CREATE; sha256=20e69431f6a619a35148c2afc5c5e8825664a7e6975f16489b94342fcae4a858",
+    "elapsed_seconds": 0.045915599970612675,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.513440+00:00",
+    "stage": "import_edges_15550",
+    "cypher": "Batch CREATE; sha256=976f332bc4f232be817c2f532f9aab1d2273b21d56dd1f1190c93da1c629c383",
+    "elapsed_seconds": 0.04823610000312328,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.627954+00:00",
+    "stage": "import_edges_15600",
+    "cypher": "Batch CREATE; sha256=1a70a679c6d96caea191c884e33be4f28140ce943bad8d3326ca8a9c5999bd3f",
+    "elapsed_seconds": 0.04488100000889972,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.759174+00:00",
+    "stage": "import_edges_15650",
+    "cypher": "Batch CREATE; sha256=bc1537d3bd082e33e2d4ca7660c122e31d7c4c744f78ceb1a9bf4c86da6a2e19",
+    "elapsed_seconds": 0.046259400027338415,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:14.890567+00:00",
+    "stage": "import_edges_15700",
+    "cypher": "Batch CREATE; sha256=4448b8c4a13977099e9b9709d31f0916c6a15f87626735fcaed9ff977ec4aa9f",
+    "elapsed_seconds": 0.05745229998137802,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.059678+00:00",
+    "stage": "import_edges_15750",
+    "cypher": "Batch CREATE; sha256=a804d31ef0a76245157641e866af57321d14616569304086fb3d306a1e2789aa",
+    "elapsed_seconds": 0.0977287000278011,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.189012+00:00",
+    "stage": "import_edges_15800",
+    "cypher": "Batch CREATE; sha256=2dbaad456229a5c6e47813941e7df9840fad3dc70148e0ab7800b0a7c5022726",
+    "elapsed_seconds": 0.05830890004290268,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.334919+00:00",
+    "stage": "import_edges_15850",
+    "cypher": "Batch CREATE; sha256=9cee3bc4c1c7819a07f2e06b170ee3f4581118c4f4461aab2f36f96e72338a2f",
+    "elapsed_seconds": 0.07225270004710183,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.458387+00:00",
+    "stage": "import_edges_15900",
+    "cypher": "Batch CREATE; sha256=2eabfaa8c4d4f38f112370e39432fcfc963a923a6d8d8ffd46a676c317b435e3",
+    "elapsed_seconds": 0.04542009998112917,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.583866+00:00",
+    "stage": "import_edges_15950",
+    "cypher": "Batch CREATE; sha256=7de452e49ab8b1287940962a3f4095c1d25e2af913a275f55d26c75da30f69ae",
+    "elapsed_seconds": 0.04918429994722828,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.712502+00:00",
+    "stage": "import_edges_16000",
+    "cypher": "Batch CREATE; sha256=2f9e1c5517c9456c63c80086f0138205d9198361776a3575dda5043669203b38",
+    "elapsed_seconds": 0.0494561999803409,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.829519+00:00",
+    "stage": "import_edges_16050",
+    "cypher": "Batch CREATE; sha256=7375a5252773506d9c20514721fd0bf07a694a7d97074112e339a08457657173",
+    "elapsed_seconds": 0.04906150000169873,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:15.960638+00:00",
+    "stage": "import_edges_16100",
+    "cypher": "Batch CREATE; sha256=02355c2784f69ccaa142318ca5d1845b5dc05510603149fb779e3b114d88b904",
+    "elapsed_seconds": 0.04507970000850037,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.085068+00:00",
+    "stage": "import_edges_16150",
+    "cypher": "Batch CREATE; sha256=078b2dfb2c22a0576403d0111323d0ef275bae638831757ebcc420d06d53a1b5",
+    "elapsed_seconds": 0.048189799999818206,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.212816+00:00",
+    "stage": "import_edges_16200",
+    "cypher": "Batch CREATE; sha256=d49d922a48b1b2e1676db3402ed39219ca9ac456fc9fe59ab1edc044bdd22705",
+    "elapsed_seconds": 0.0515595999895595,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.343531+00:00",
+    "stage": "import_edges_16250",
+    "cypher": "Batch CREATE; sha256=a892de5fd574f660be0af3c0a5f4c319ba55d477b176fc328b276fbde6361605",
+    "elapsed_seconds": 0.045149900019168854,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.476230+00:00",
+    "stage": "import_edges_16300",
+    "cypher": "Batch CREATE; sha256=d37da63d66a63bc786e119d955d898feee1f11cbf7735766821facd7bc55db51",
+    "elapsed_seconds": 0.047096499998588115,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.605128+00:00",
+    "stage": "import_edges_16350",
+    "cypher": "Batch CREATE; sha256=4c87f041cc4920f2cc548df62dffe5cf440b925f32f89c865eaaedbca11568c7",
+    "elapsed_seconds": 0.049010799964889884,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.732561+00:00",
+    "stage": "import_edges_16400",
+    "cypher": "Batch CREATE; sha256=b9366295eb8285da316358dfc15dec86392a8c2f402d543d70bfd67ccc14e5e2",
+    "elapsed_seconds": 0.04834729997674003,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.859877+00:00",
+    "stage": "import_edges_16450",
+    "cypher": "Batch CREATE; sha256=24047c0801af81028bb4fe6e285230b0fa7edcc002082e7d58dfd3900f984599",
+    "elapsed_seconds": 0.04733289999421686,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:16.980910+00:00",
+    "stage": "import_edges_16500",
+    "cypher": "Batch CREATE; sha256=502529fa3774f26b0cbd93dd02eaa1bc6ed258d2a90fdb607c743a6415e15932",
+    "elapsed_seconds": 0.043739100045058876,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:17.102515+00:00",
+    "stage": "import_edges_16550",
+    "cypher": "Batch CREATE; sha256=8e033bc2e3231ef8a6deb0f079576403a7226afb90cf603ed73639c52ddcea93",
+    "elapsed_seconds": 0.042906699993181974,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:17.224255+00:00",
+    "stage": "import_edges_16600",
+    "cypher": "Batch CREATE; sha256=54c993f737dd5008a3c6cb99105e02ff5ee61cee94404f2be45ef3f13dd0d94b",
+    "elapsed_seconds": 0.048006199998781085,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:17.351961+00:00",
+    "stage": "import_edges_16650",
+    "cypher": "Batch CREATE; sha256=965947d03e718e7a5fc2ba7138caab7a9c70dd4a526c9b7ee8b124a120f4ace8",
+    "elapsed_seconds": 0.051075899973511696,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:17.485519+00:00",
+    "stage": "import_edges_16700",
+    "cypher": "Batch CREATE; sha256=8a38a43795afd84ccae410f0aeb6c3b58b189c9c9f3759258f70e0adff131706",
+    "elapsed_seconds": 0.05624759994680062,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:17.612083+00:00",
+    "stage": "import_edges_16750",
+    "cypher": "Batch CREATE; sha256=f4b6412abcccf93131734b1f49be3728e08dacb9b6e657afcdde0cfb07dc7cf5",
+    "elapsed_seconds": 0.04698919999646023,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:17.738342+00:00",
+    "stage": "import_edges_16800",
+    "cypher": "Batch CREATE; sha256=cb61bed1a5893dc64b4039f9b65f52e6feb625dd238c9d7b37d9f832c95cd7cf",
+    "elapsed_seconds": 0.04507069999817759,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:17.922390+00:00",
+    "stage": "import_edges_16850",
+    "cypher": "Batch CREATE; sha256=0cea50cebc3fa7a9fd0e7188c8eabad69afdaea76a44bde1ef333f9c0f71c46a",
+    "elapsed_seconds": 0.05508040002314374,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:18.052766+00:00",
+    "stage": "import_edges_16900",
+    "cypher": "Batch CREATE; sha256=1f03c38bbe62e4945c15f5c2fbdbd60f3429af971eaadcde5f553beb93150155",
+    "elapsed_seconds": 0.047184200026094913,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:18.216953+00:00",
+    "stage": "import_edges_16950",
+    "cypher": "Batch CREATE; sha256=35f4d69998e3f80c1268aa8fae7a0d0d9f00379e736f38d30b12dc8ccc150242",
+    "elapsed_seconds": 0.06566720001865178,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:18.340745+00:00",
+    "stage": "import_edges_17000",
+    "cypher": "Batch CREATE; sha256=0ae38933aa0da9f7aa957c535b2cd2fb8dd6a94de0478c4febc540c302252ccf",
+    "elapsed_seconds": 0.044016100000590086,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:18.462933+00:00",
+    "stage": "import_edges_17050",
+    "cypher": "Batch CREATE; sha256=5263bbf421bbce5e98a4b2ff9a8c0a92a4433f1807e057d0d2c8802aebda8777",
+    "elapsed_seconds": 0.04601749998982996,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:18.597152+00:00",
+    "stage": "import_edges_17100",
+    "cypher": "Batch CREATE; sha256=647fb64738c629ec46bc2e1cf8c4ded6ebfd92a99b55a7ecd161cd2e62d38c72",
+    "elapsed_seconds": 0.04800110001815483,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:18.720873+00:00",
+    "stage": "import_edges_17150",
+    "cypher": "Batch CREATE; sha256=e6d2106dffbe1db616f2aeaf512a892d7b594e4d3a407daa0bc8ef44c97d1b90",
+    "elapsed_seconds": 0.0476259000133723,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:18.864100+00:00",
+    "stage": "import_edges_17200",
+    "cypher": "Batch CREATE; sha256=0027aa2271e24fd37e305887adf8c1dea7a34be92679de39181b7b48b382c8af",
+    "elapsed_seconds": 0.062282899976707995,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.002599+00:00",
+    "stage": "import_edges_17250",
+    "cypher": "Batch CREATE; sha256=182404a402d13ee87750dd55efce47e2704228903379f96e4d644a26133057c1",
+    "elapsed_seconds": 0.056672200036700815,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.121573+00:00",
+    "stage": "import_edges_17300",
+    "cypher": "Batch CREATE; sha256=37cd048298fc8f94b9b3d59558179e9cb7169da543bcf35d21424123307d7915",
+    "elapsed_seconds": 0.04972120001912117,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.248519+00:00",
+    "stage": "import_edges_17350",
+    "cypher": "Batch CREATE; sha256=546a504e0eb35e85f50c392c1765397988d21b82d99c318ff707058157292205",
+    "elapsed_seconds": 0.05019649997120723,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.382553+00:00",
+    "stage": "import_edges_17400",
+    "cypher": "Batch CREATE; sha256=0e70b508206b90c56ce77f69ead8420b68ff0de112b802e14123a94d6eee28b4",
+    "elapsed_seconds": 0.05296299996552989,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.508152+00:00",
+    "stage": "import_edges_17450",
+    "cypher": "Batch CREATE; sha256=b68493eb57b5e542f7504d7a036de4fbe4e53a6482c6d4e5314612bc72d390d6",
+    "elapsed_seconds": 0.04874790000030771,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.629575+00:00",
+    "stage": "import_edges_17500",
+    "cypher": "Batch CREATE; sha256=8ce2a132becbf717081d06e1aa97a1ad728ff9b0f5e3627a3b02d483f6c685bb",
+    "elapsed_seconds": 0.047140999988187104,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.765288+00:00",
+    "stage": "import_edges_17550",
+    "cypher": "Batch CREATE; sha256=5f2abefafffdb6e757a62d9ea7ff0fd9424c6cfdfd8b64db40c899c4b2d0cf16",
+    "elapsed_seconds": 0.05957560002570972,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:19.898765+00:00",
+    "stage": "import_edges_17600",
+    "cypher": "Batch CREATE; sha256=f025d349e8e407228db7f083729babc64f69cbe7c1d886800b96cfbccc3dfcdf",
+    "elapsed_seconds": 0.06164239998906851,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.042098+00:00",
+    "stage": "import_edges_17650",
+    "cypher": "Batch CREATE; sha256=b1fd8c5e1aba6f80c072e8ae5e70a9b856bd8696428f5e422ade18dddf381f14",
+    "elapsed_seconds": 0.05378399998880923,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.188670+00:00",
+    "stage": "import_edges_17700",
+    "cypher": "Batch CREATE; sha256=45a0b81acb1af427a1b0fb7b816a3833b5987a2a42b134fed36bd94abed7c7b3",
+    "elapsed_seconds": 0.06323309999424964,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.323565+00:00",
+    "stage": "import_edges_17750",
+    "cypher": "Batch CREATE; sha256=68ea73d87e94512f5ecd1f43f559371d1f661568db0b90c098f8490614ad5bc4",
+    "elapsed_seconds": 0.05840320000424981,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.450739+00:00",
+    "stage": "import_edges_17800",
+    "cypher": "Batch CREATE; sha256=90d948a48e749406d9b002b573dfc656773e3dccfd178c2a1df4050cc47bd3d4",
+    "elapsed_seconds": 0.047998900001402944,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.595737+00:00",
+    "stage": "import_edges_17850",
+    "cypher": "Batch CREATE; sha256=e2851db355b672e5525758802af998fda5e02c73eadaa410bed9671e012d2c42",
+    "elapsed_seconds": 0.05144619999919087,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.711903+00:00",
+    "stage": "import_edges_17900",
+    "cypher": "Batch CREATE; sha256=3d7bf5f2f9392aa76be76a683cddba21f13d2a7f901b962893ea893f7a4a62f6",
+    "elapsed_seconds": 0.045919900003354996,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.846835+00:00",
+    "stage": "import_edges_17950",
+    "cypher": "Batch CREATE; sha256=2c13485623b251f498fc9fd33af4e5a0f5f5c63f609c29bc3f1481d0e97a5219",
+    "elapsed_seconds": 0.05210949998581782,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:20.987199+00:00",
+    "stage": "import_edges_18000",
+    "cypher": "Batch CREATE; sha256=5c4fc5f08f1e5395f3578d94dbdb6009f8de95c4fd36857b84f03241a1077a9e",
+    "elapsed_seconds": 0.05643250001594424,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:21.116012+00:00",
+    "stage": "import_edges_18050",
+    "cypher": "Batch CREATE; sha256=c870b91fa7f8a4d24b2f5c33da3edb025108d18953afa058f49d65841ae6dd37",
+    "elapsed_seconds": 0.04814949998399243,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:21.251233+00:00",
+    "stage": "import_edges_18100",
+    "cypher": "Batch CREATE; sha256=2946ee3ca6208db23bbaf18e4c8daa76ae84ebdd2fe8345752a6711e23277121",
+    "elapsed_seconds": 0.05576920002931729,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:21.383031+00:00",
+    "stage": "import_edges_18150",
+    "cypher": "Batch CREATE; sha256=fc97dee188f41ac2d2c1e6981c212a6231db4876244f9d833155e6dcc1f514e9",
+    "elapsed_seconds": 0.0487923999899067,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:21.517044+00:00",
+    "stage": "import_edges_18200",
+    "cypher": "Batch CREATE; sha256=1578a46f94e9cb00b8396c6403a04565e2b14321465e9e4a64484366daad50bd",
+    "elapsed_seconds": 0.05128289997810498,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:21.649506+00:00",
+    "stage": "import_edges_18250",
+    "cypher": "Batch CREATE; sha256=1ac2f2307181aacbd64d8334a1bd48c64a4b3278ed38196ea156be3485490580",
+    "elapsed_seconds": 0.04755550000118092,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:21.831456+00:00",
+    "stage": "import_edges_18300",
+    "cypher": "Batch CREATE; sha256=e0148d327ea8dc79e6f5e021841985bd29e3a43f0aa3678466b2bf6743818b4a",
+    "elapsed_seconds": 0.0995460000121966,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:21.955437+00:00",
+    "stage": "import_edges_18350",
+    "cypher": "Batch CREATE; sha256=882c06889164d75b5bcaa291ff3eef4693c12622532636a0117a51c04c527615",
+    "elapsed_seconds": 0.0448276000097394,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:22.084563+00:00",
+    "stage": "import_edges_18400",
+    "cypher": "Batch CREATE; sha256=65c57bdb5ca2807e7ed05acda7b5d967fc46dc354f156108452172415dff91ed",
+    "elapsed_seconds": 0.04882630001520738,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:22.217127+00:00",
+    "stage": "import_edges_18450",
+    "cypher": "Batch CREATE; sha256=38211e08bc3f5fcf3767e5cda1ddd6f66785e655e9f054513af7dc85bacf6cc8",
+    "elapsed_seconds": 0.04622710001422092,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:22.342201+00:00",
+    "stage": "import_edges_18500",
+    "cypher": "Batch CREATE; sha256=1f675f5516aad4c2245f72f3ea3024bf37f10ac12a5a6211b5a89917c4070719",
+    "elapsed_seconds": 0.04574730002786964,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:22.508251+00:00",
+    "stage": "import_edges_18550",
+    "cypher": "Batch CREATE; sha256=22afa56f8afbc70280253f32cf6e20443afba54b24effd71c6c977bd00de13f1",
+    "elapsed_seconds": 0.06197249999968335,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:22.638866+00:00",
+    "stage": "import_edges_18600",
+    "cypher": "Batch CREATE; sha256=f865320c30efa26229f15e1fde128c93c9a4a722be48eb284c534a7f3e80c550",
+    "elapsed_seconds": 0.04583690001163632,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:22.768820+00:00",
+    "stage": "import_edges_18650",
+    "cypher": "Batch CREATE; sha256=cfb932c9f6fa352eb2fd0274a7c05c50723b34859e4ae71457be3e150aa1c9ab",
+    "elapsed_seconds": 0.044214699999429286,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:22.900058+00:00",
+    "stage": "import_edges_18700",
+    "cypher": "Batch CREATE; sha256=12a90aed7b51728d18c1d11b1b314d6bda95942cb45a66c35f94d306d6e02090",
+    "elapsed_seconds": 0.04656930000055581,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.022919+00:00",
+    "stage": "import_edges_18750",
+    "cypher": "Batch CREATE; sha256=9b13d58cdc222cd942a642ef548c029d5e84d937389c65a9baf779f364b0df6c",
+    "elapsed_seconds": 0.044168799999170005,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.148186+00:00",
+    "stage": "import_edges_18800",
+    "cypher": "Batch CREATE; sha256=1dc2765960d16e31b6a05c9da218833d8a71c793673ad2d4db3bb38406ba5e6c",
+    "elapsed_seconds": 0.044035700033418834,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.298353+00:00",
+    "stage": "import_edges_18850",
+    "cypher": "Batch CREATE; sha256=afeb6b64a4a22f0e6698cca7deeb438b8e606baad25e9f1e42380a8564e29537",
+    "elapsed_seconds": 0.057814400002826005,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.432450+00:00",
+    "stage": "import_edges_18900",
+    "cypher": "Batch CREATE; sha256=35ec00fde0d00c184e195ee7d40e354345404db2798572d5b09fa015ea176996",
+    "elapsed_seconds": 0.04901999997673556,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.576946+00:00",
+    "stage": "import_edges_18950",
+    "cypher": "Batch CREATE; sha256=0960f06a319e32363f8872a0fb682a84b34306955996b4c0f173033738eaf581",
+    "elapsed_seconds": 0.04956130002392456,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.707190+00:00",
+    "stage": "import_edges_19000",
+    "cypher": "Batch CREATE; sha256=553cd7cb1a4c9529e2f24a3c51065bb6f1b9447668666a4a2d10954198637cdc",
+    "elapsed_seconds": 0.045296400028746575,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.832730+00:00",
+    "stage": "import_edges_19050",
+    "cypher": "Batch CREATE; sha256=c30f4815a9668768b5a9ab85a79a03e451b766c0faf52d1da55f071624b640a0",
+    "elapsed_seconds": 0.04710650001652539,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:23.964015+00:00",
+    "stage": "import_edges_19100",
+    "cypher": "Batch CREATE; sha256=b34cae840e40755313b5a1aa28a3f888c3df9049766630fac0d5094ff12e3a8c",
+    "elapsed_seconds": 0.04448250000132248,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:24.099378+00:00",
+    "stage": "import_edges_19150",
+    "cypher": "Batch CREATE; sha256=b6ff823e7c864221138735f099dbf248f084c714904e3cb16fbd507747efe77d",
+    "elapsed_seconds": 0.044365899986587465,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:24.239154+00:00",
+    "stage": "import_edges_19200",
+    "cypher": "Batch CREATE; sha256=dc8b512043a73ace877beefdbabdc6d00d7a4d8050263621ebabe015ef34747c",
+    "elapsed_seconds": 0.048433200048748404,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:24.375403+00:00",
+    "stage": "import_edges_19250",
+    "cypher": "Batch CREATE; sha256=f167539b6a9c26bd540a6b39da4ccdc5732ef1ec067360ce047083f497c3df2f",
+    "elapsed_seconds": 0.048278899979777634,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:24.517936+00:00",
+    "stage": "import_edges_19300",
+    "cypher": "Batch CREATE; sha256=8abb7c35229a1dbf342304c4bd7748015ab0af3c9ecbb807c08092591b56390b",
+    "elapsed_seconds": 0.06565589999081567,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:24.647611+00:00",
+    "stage": "import_edges_19350",
+    "cypher": "Batch CREATE; sha256=0c3e309cd03854bb16b9f20a8e3ee69ca9ebf27585965ce22ccb3aa1f624894f",
+    "elapsed_seconds": 0.04355180001584813,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:24.780064+00:00",
+    "stage": "import_edges_19400",
+    "cypher": "Batch CREATE; sha256=786b2f0234b5e3db6c545c3e63b4d24b9536ba2530ccf67cc27cb048382df367",
+    "elapsed_seconds": 0.05544009996810928,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:24.908995+00:00",
+    "stage": "import_edges_19450",
+    "cypher": "Batch CREATE; sha256=2f50eea6d6d550dad269d324bc16d6e16fb4c866432f24142d339bed1dbb63db",
+    "elapsed_seconds": 0.045210500014945865,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.044754+00:00",
+    "stage": "import_edges_19500",
+    "cypher": "Batch CREATE; sha256=664dbba789c2db3ab5e1bcafd1d7f95b7aadfdcc2996500d1bb9ff0b05827917",
+    "elapsed_seconds": 0.04866200004471466,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.168758+00:00",
+    "stage": "import_edges_19550",
+    "cypher": "Batch CREATE; sha256=32c547906a3f0a1c8c1fa44d97592860c12b760ed0e57216ca9cc84e17ecdb82",
+    "elapsed_seconds": 0.04620189999695867,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.303382+00:00",
+    "stage": "import_edges_19600",
+    "cypher": "Batch CREATE; sha256=46782a42066b95956ab5c2b23954da656ff5e5086ea43724970856f7ffd926fc",
+    "elapsed_seconds": 0.044552400009706616,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.433490+00:00",
+    "stage": "import_edges_19650",
+    "cypher": "Batch CREATE; sha256=c84a460bac8eb4bf3a4e1bb0abe2fabe4e97beb6508853f478c491db489e32ef",
+    "elapsed_seconds": 0.047496800019871444,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.581752+00:00",
+    "stage": "import_edges_19700",
+    "cypher": "Batch CREATE; sha256=03f8a67a003eba0e57d54ab29a820f8a6f340a00c5b965e40987a0b9d22a32b6",
+    "elapsed_seconds": 0.05511119996663183,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.711682+00:00",
+    "stage": "import_edges_19750",
+    "cypher": "Batch CREATE; sha256=d0fb70c3f3093cbf19d0d820fec5fd0bb47ed82becd8a7a29cc405d5b465c110",
+    "elapsed_seconds": 0.04289520002203062,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.834247+00:00",
+    "stage": "import_edges_19800",
+    "cypher": "Batch CREATE; sha256=59ebabd2411c309546dd740637010c5f98b858016227e708b487b0baafc14a7d",
+    "elapsed_seconds": 0.04617690003942698,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:25.972206+00:00",
+    "stage": "import_edges_19850",
+    "cypher": "Batch CREATE; sha256=f6f4f0992fa418759e36b463693d85d48bc873b60e11e58f1fe4be9348734e94",
+    "elapsed_seconds": 0.047069700027350336,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:26.101936+00:00",
+    "stage": "import_edges_19900",
+    "cypher": "Batch CREATE; sha256=ec11eb077639a7b5f239dbb684aaf5d763cdee095c9783a8f83af89f1cb451d6",
+    "elapsed_seconds": 0.0486308999825269,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:26.242109+00:00",
+    "stage": "import_edges_19950",
+    "cypher": "Batch CREATE; sha256=0edc51e0c555489afcc3d1a0268f392559543f96a099270f3d4d1f56273c95c5",
+    "elapsed_seconds": 0.048797099967487156,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:26.373325+00:00",
+    "stage": "import_edges_20000",
+    "cypher": "Batch CREATE; sha256=4402ec6fb68baef83c77d9f11400f8cc80755ad77c581332cc700cce660a4213",
+    "elapsed_seconds": 0.04615619999822229,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:26.503636+00:00",
+    "stage": "import_edges_20050",
+    "cypher": "Batch CREATE; sha256=b7628b9b71cd27da779a360ba038410648e03eeff8425d66f7d8d165ae954509",
+    "elapsed_seconds": 0.04355319996830076,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:26.631559+00:00",
+    "stage": "import_edges_20100",
+    "cypher": "Batch CREATE; sha256=27582017a81461c9dc0cf2facffdeea0bc2e020fd444d5b99d542e80a7d6dfff",
+    "elapsed_seconds": 0.04562910000095144,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:26.767389+00:00",
+    "stage": "import_edges_20150",
+    "cypher": "Batch CREATE; sha256=ec9e2e65303f93b32933ac4aebcbe65797895007baa4edfdccce9347a2e60017",
+    "elapsed_seconds": 0.05938720004633069,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:26.926772+00:00",
+    "stage": "import_edges_20200",
+    "cypher": "Batch CREATE; sha256=1776ebd712cf10e09ce1a9278036cc1e754351feb437e63ae69a559b75b27f70",
+    "elapsed_seconds": 0.04861019999952987,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:27.054847+00:00",
+    "stage": "import_edges_20250",
+    "cypher": "Batch CREATE; sha256=07f61beb05ddc4a1319a7e963c0c5f8995390052db2644aa11b04292e1502dcd",
+    "elapsed_seconds": 0.044452000001911074,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:27.196962+00:00",
+    "stage": "import_edges_20300",
+    "cypher": "Batch CREATE; sha256=6fa31b135d45e7eaa9f74657573e8aad4b31b01394229024f3cc7080375259b1",
+    "elapsed_seconds": 0.05198619997827336,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:27.349528+00:00",
+    "stage": "import_edges_20350",
+    "cypher": "Batch CREATE; sha256=c87ca6bf0d737888fffba95c85f37e1d69f3b968d4421649a45326e39fc70ae0",
+    "elapsed_seconds": 0.06602239998755977,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:27.485572+00:00",
+    "stage": "import_edges_20400",
+    "cypher": "Batch CREATE; sha256=d550f898520ad1a08dc1b85b760385fca617f1be65b32329456a77f96edd7062",
+    "elapsed_seconds": 0.04871549998642877,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:27.645094+00:00",
+    "stage": "import_edges_20450",
+    "cypher": "Batch CREATE; sha256=f30cd76898c500ba182240d341c6e8fe1bf238b07c316cc3a31c42ac22c980ea",
+    "elapsed_seconds": 0.06826929998351261,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:27.795204+00:00",
+    "stage": "import_edges_20500",
+    "cypher": "Batch CREATE; sha256=83634c5ff42a479eee81d5e08cc3fb78da3397c1e06e38aa9a6c94fcf9035550",
+    "elapsed_seconds": 0.05443870002636686,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:27.932612+00:00",
+    "stage": "import_edges_20550",
+    "cypher": "Batch CREATE; sha256=0fbf0beaea1f091fb779796c50382470e55cd830d7f506aff609a1e7598bdb65",
+    "elapsed_seconds": 0.05936990003101528,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:28.072224+00:00",
+    "stage": "import_edges_20600",
+    "cypher": "Batch CREATE; sha256=006da96b679feacc71a02fe919815772bacdb7bb9a21d150a3d879654a31e424",
+    "elapsed_seconds": 0.0483096000389196,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:28.215956+00:00",
+    "stage": "import_edges_20650",
+    "cypher": "Batch CREATE; sha256=34fc9a9880c0a3c42e76369f73677412645d2a0003a5fe3b6585cc3e21b40371",
+    "elapsed_seconds": 0.05177149997325614,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:28.381657+00:00",
+    "stage": "import_edges_20700",
+    "cypher": "Batch CREATE; sha256=7a49438762de75e191513760edffb64cde03b9fc015dede9b1629238294bdf5b",
+    "elapsed_seconds": 0.07506459997966886,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 50 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:28.524487+00:00",
+    "stage": "import_edges_20750",
+    "cypher": "Batch CREATE; sha256=310bb079e9c7a2bb6d89c41f2fc37b49dbf40bb477eda5b008b8353d3b9f868e",
+    "elapsed_seconds": 0.05518130003474653,
+    "rows": [
+      {
+        "<SUMMARY>": "created 0 vertices, created 27 edges."
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:28.668912+00:00",
+    "stage": "verify_nodes",
+    "cypher": "MATCH (h:Host) RETURN count(h) AS n",
+    "elapsed_seconds": 0.058325599995441735,
+    "rows": [
+      {
+        "n": 6301
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:28.842298+00:00",
+    "stage": "verify_edges",
+    "cypher": "MATCH ()-[r:CONNECTS]->() RETURN count(r) AS n",
+    "elapsed_seconds": 0.08256950002396479,
+    "rows": [
+      {
+        "n": 20777
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:29.525067+00:00",
+    "stage": "export_hosts",
+    "cypher": "MATCH (h:Host) RETURN h.id AS id ORDER BY id",
+    "elapsed_seconds": 0.5894095000112429,
+    "rows": {
+      "count": 6301,
+      "preview": [
+        {
+          "id": 0
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 4
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-16T03:22:30.543092+00:00",
+    "stage": "export_edges",
+    "cypher": "MATCH (s:Host)-[:CONNECTS]->(t:Host) RETURN s.id AS source,t.id AS target",
+    "elapsed_seconds": 0.9375244000111707,
+    "rows": {
+      "count": 20777,
+      "preview": [
+        {
+          "source": 0,
+          "target": 1
+        },
+        {
+          "source": 0,
+          "target": 2
+        },
+        {
+          "source": 0,
+          "target": 3
+        },
+        {
+          "source": 0,
+          "target": 4
+        },
+        {
+          "source": 0,
+          "target": 5
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-16T03:22:30.771645+00:00",
+    "stage": "sample_edges",
+    "cypher": "MATCH (s:Host)-[:CONNECTS]->(t:Host) RETURN s.id AS source,t.id AS target LIMIT 10",
+    "elapsed_seconds": 0.04063150001456961,
+    "rows": [
+      {
+        "source": 0,
+        "target": 1
+      },
+      {
+        "source": 0,
+        "target": 2
+      },
+      {
+        "source": 0,
+        "target": 3
+      },
+      {
+        "source": 0,
+        "target": 4
+      },
+      {
+        "source": 0,
+        "target": 5
+      },
+      {
+        "source": 0,
+        "target": 6
+      },
+      {
+        "source": 0,
+        "target": 7
+      },
+      {
+        "source": 0,
+        "target": 8
+      },
+      {
+        "source": 0,
+        "target": 9
+      },
+      {
+        "source": 0,
+        "target": 10
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:30.971375+00:00",
+    "stage": "out_degree_top10",
+    "cypher": "MATCH (h:Host)-[r:CONNECTS]->() RETURN h.id AS id,count(r) AS degree ORDER BY degree DESC LIMIT 10",
+    "elapsed_seconds": 0.11402939999243245,
+    "rows": [
+      {
+        "id": 5831,
+        "degree": 48
+      },
+      {
+        "id": 1675,
+        "degree": 47
+      },
+      {
+        "id": 5202,
+        "degree": 46
+      },
+      {
+        "id": 6139,
+        "degree": 41
+      },
+      {
+        "id": 1890,
+        "degree": 34
+      },
+      {
+        "id": 6039,
+        "degree": 31
+      },
+      {
+        "id": 1382,
+        "degree": 29
+      },
+      {
+        "id": 2852,
+        "degree": 28
+      },
+      {
+        "id": 989,
+        "degree": 25
+      },
+      {
+        "id": 1994,
+        "degree": 24
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:31.202407+00:00",
+    "stage": "in_degree_top10",
+    "cypher": "MATCH ()-[r:CONNECTS]->(h:Host) RETURN h.id AS id,count(r) AS degree ORDER BY degree DESC LIMIT 10",
+    "elapsed_seconds": 0.13498229999095201,
+    "rows": [
+      {
+        "id": 266,
+        "degree": 91
+      },
+      {
+        "id": 123,
+        "degree": 87
+      },
+      {
+        "id": 367,
+        "degree": 86
+      },
+      {
+        "id": 127,
+        "degree": 85
+      },
+      {
+        "id": 424,
+        "degree": 83
+      },
+      {
+        "id": 249,
+        "degree": 82
+      },
+      {
+        "id": 264,
+        "degree": 81
+      },
+      {
+        "id": 145,
+        "degree": 81
+      },
+      {
+        "id": 251,
+        "degree": 81
+      },
+      {
+        "id": 427,
+        "degree": 81
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:31.361500+00:00",
+    "stage": "homework1_after_person",
+    "cypher": "MATCH (n:person) RETURN count(n) AS n",
+    "elapsed_seconds": 0.062173500016797334,
+    "rows": [
+      {
+        "n": 5
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:31.500648+00:00",
+    "stage": "homework1_after_movie",
+    "cypher": "MATCH (n:movie) RETURN count(n) AS n",
+    "elapsed_seconds": 0.050960800028406084,
+    "rows": [
+      {
+        "n": 8
+      }
+    ]
+  },
+  {
+    "time": "2026-12-16T03:22:31.666944+00:00",
+    "stage": "homework1_after_produce",
+    "cypher": "MATCH ()-[r:produce]->() RETURN count(r) AS n",
+    "elapsed_seconds": 0.04339150001760572,
+    "rows": [
+      {
+        "n": 12
+      }
+    ]
+  }
+]

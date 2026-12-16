@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.env
+.env.*
+*.pem
+*.key
+# Raw data redistribution license was not explicit on the source page.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+results/node2vec/walks.txt
+logs/import_attempt1.json
